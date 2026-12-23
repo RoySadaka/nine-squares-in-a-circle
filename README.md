@@ -6,7 +6,7 @@ How small can you make a circle that holds nine unit squares? You can rotate eac
 
 In 1997, [Erich Friedman](https://erich-friedman.github.io/packing/squincir/) found an arrangement that fits in a circle of radius $\sqrt{1105}/16$. **No smaller circle works.** This repository explains why and shows how to check the proof in Lean.
 
-[Read the story](article/README.md) · [Watch the video (3:30)](article/Nine-Squares-Five-Families.mp4) · [How the proof works](article/geometry.md) · [Check the Lean proof](article/verification.md)
+[Open the interactive article](https://roysadaka.github.io/nine-squares-in-a-circle/) · [Watch the video (3:30)](article/Nine-Squares-Five-Families.mp4) · [How the proof works](article/geometry.md) · [Check the Lean proof](article/verification.md)
 
 <p align="center">
   <a href="article/README.md"><img src="article/web/cover.svg" width="380" alt="Nine squares in a circle. Four corners touch the boundary, but two squares still have room to turn."></a>
@@ -29,3 +29,9 @@ You can inspect the [theorem](proof/Proof.lean), [1,907 supporting lemmas](proof
 ## Credits
 
 [The-Anh Vu-Le’s formal proofs for one through eight squares](https://github.com/vltanh/lean4-squares-in-circles) inspired me to take on nine. I built T-Mind at Toluna to coordinate a fleet of AI agents. Developers contributed computing time on their laptops. We used Lean and Mathlib to check the result.
+
+## Archive and licenses
+
+[Zenodo: 10.5281/zenodo.25568852](https://doi.org/10.5281/zenodo.25568852) · [License terms](LICENSE.md)
+
+The original article, video and diagrams are licensed under CC BY 4.0. The Lean proof, proof certificates and verification code are licensed under MIT. Neither license covers Toluna branding or internal technology. Third-party materials retain their own licenses.
