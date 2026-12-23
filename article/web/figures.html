@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf8f1">
+<title>Drawing the examples · Nine squares</title>
+<meta name="description" content="Explore the geometry and the Lean proof of the smallest circle that holds nine unit squares.">
+<meta name="author" content="Roy Sadaka + Astra">
+<meta property="og:title" content="Drawing the examples · Nine squares">
+<meta property="og:description" content="Explore the geometry and the Lean proof of the smallest circle that holds nine unit squares.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="math.css">
+<link rel="stylesheet" href="edition.css">
+
+
+<script defer src="reading.js"></script>
+</head>
+<body id="top" class="companion">
+<a class="skip" href="#main">Skip to article</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="../../index.html" aria-label="T-Mind: Nine squares home"><span class="tm-orbits" aria-hidden="true">
+      <svg class="tm-plate" viewBox="0 0 160 140" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width=".65"><circle cx="80" cy="70" r="54"/><path stroke-dasharray="2 4" d="M0 70h160M80 0v140"/>
+        </g>
+        <g transform="translate(80 70)" stroke-width="1.25">
+          <ellipse class="tm-plate-pink" rx="11" ry="42"/>
+          <ellipse class="tm-plate-blue" rx="42" ry="11"/>
+          <g stroke="currentColor">
+            <ellipse rx="12" ry="47" transform="rotate(45)"/>
+            <ellipse rx="12" ry="47" transform="rotate(-45)"/>
+          </g>
+          <path d="m0-7 7 7-7 7-7-7Z" fill="var(--app-bg)" stroke="currentColor"/>
+        </g>
+        <g fill="var(--app-amber)"><circle cx="26" cy="70" r="3"/><circle cx="134" cy="70" r="3"/></g>
+        <circle cx="80" cy="16" r="3.5" fill="#60b6ff"/></svg></span>T-Mind</a>
+    <nav class="primary" aria-label="Main">
+      <a href="../../index.html">The story</a><a href="geometry.html">How it works</a><a href="playground.html">Playground</a><a href="../../proof/index.html">Lean proof</a>
+    </nav>
+    <details class="contents">
+      <summary>Contents <span aria-hidden="true"></span></summary>
+      <nav aria-label="Contents">
+        <div><div class="label">The story</div>
+          <a href="../../index.html#main">Nine squares in a circle</a>
+          <ol><li><a href="../../index.html#it-started-in-fun-mode">It started in FUN mode</a></li><li><a href="../../index.html#try-turning-them">Try turning them</a></li><li><a href="../../index.html#what-if-we-missed-one">What if we missed one?</a></li><li><a href="../../index.html#the-clock-that-points-the-wrong-way">The clock that points the wrong way</a></li><li><a href="../../index.html#what-i-had-to-check">What I had to check</a></li><li><a href="../../index.html#friedman-got-it-exactly-right">Friedman got it exactly right</a></li><li><a href="../../index.html#a-closer-look">A closer look</a></li></ol>
+        </div>
+        <div><div class="label">Further reading</div>
+          <a href="geometry.html">How the proof works</a><a href="playground.html">Math playground</a>
+          <ol type="A"><li><a href="rays.html">Counting rays</a></li><li><a href="close.html">The close pair</a></li><li><a href="windows.html">Three inner centers</a></li><li><a href="sectors.html">Two inner centers</a></li><li><a href="endings.html">The case ledger</a></li></ol>
+          <a href="../../proof/index.html">Verification guide</a><a href="figures.html" aria-current="page">Figure notes</a>
+        </div>
+      </nav>
+    </details>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main" tabindex="-1">
+<header class="subhead">
+    <div><div class="label eyebrow">Figure notes<span class="folder">article/figures/</span></div>
+    <h1 id="drawing-the-examples">Drawing the examples</h1></div>
+    <svg viewBox="-96 -96 192 192" aria-hidden="true" stroke-width="1.3" fill="none">
+      <circle r="84" stroke="currentColor"/><rect x="-59" y="-59" width="118" height="118" transform="rotate(0)" stroke="currentColor" fill="#ffda90" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(-10)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(-20)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(-30)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(-40)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(-50)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(-60)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(-70)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(-80)" stroke="#bc4126" fill="none" />
+    </svg>
+    <nav class="crosslinks" aria-label="Related reading"><a href="../../index.html">Article</a> · <a href="playground.html">Four examples</a> · <a href="../play.html">Moving figure</a></nav>
+  </header><div class="reading single"><div class="flow">
+<p>These are original vector drawings. Run the following in this directory with Python 3.8 or later and assertions enabled. No packages or proof files are needed.</p>
+<pre><code class="language-sh">python3 geometry.py
+python3 make.py --check
+</code></pre>
+<p><a href="../figures/geometry.py">geometry.py</a> uses fractions for the rational input data, squared distances, tile corners, side directions, separating-axis tests, window bounds and wedge membership. It checks which contacts and conflicts occur in the examples. Sorting bearings for the sliding illustration uses <code>atan2</code>. The order can also be read from the coordinates in <a href="playground.html">the hand calculation</a>. These tests concern the examples alone.</p>
+<p><a href="../figures/make.py">make.py</a> first runs those checks. It uses ordinary floating-point arithmetic to turn the data into display coordinates. The option <code>--check</code> compares all thirteen SVGs byte for byte with the generated versions. To regenerate the drawings, omit <code>--check</code>. Coordinates in each drawing have the same scale in both directions. In the two close-ups in the overlap example the scale is 96 times the one above them. Label sizes, strokes, dots, arrows and dashes are for legibility.</p>
+<div class="tabular"><table>
+<thead>
+<tr>
+<th scope="col">Files</th>
+<th scope="col">What is drawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../figures/packing.svg">Packing</a> and <a href="../figures/loose.svg">loose tiles</a></td>
+<td>The <a href="../../proof/dependencies/tmind_lemma_draft_f2968b5cc7e54c54bfc43841dbd95191.json">proof's coordinate arrays</a> and the two independently tilted tiles from problem 1.</td>
+</tr>
+<tr>
+<td><a href="../figures/trials.svg">Two competitors</a></td>
+<td>The two rational trial layouts and the triangles from the <a href="playground.html#a-note-on-the-search">search note</a>. Diameters are upper bounds in millimeters.</td>
+</tr>
+<tr>
+<td><a href="../figures/slide.svg">Changing counts</a></td>
+<td>Problem 2 at heights 0.69 and 1.40.</td>
+</tr>
+<tr>
+<td><a href="../figures/turn.svg">Angle</a> and <a href="../figures/gap.svg">overlap</a></td>
+<td>Problems 3 and 4. These include failed fits.</td>
+</tr>
+<tr>
+<td><a href="../figures/rays.svg">Rays</a></td>
+<td>The two-square example and assigned directions in <a href="rays.html">A</a>.</td>
+</tr>
+<tr>
+<td><a href="../figures/ruler.svg">Ruler</a></td>
+<td>Two shadows separated by 0.15 in <a href="rays.html">A</a>. The ruler is the horizontal axis and the disk center is at zero.</td>
+</tr>
+<tr>
+<td><a href="../figures/angles.svg">Four near centers</a></td>
+<td>Eight horizontal tiles and the 120-degree exclusions in <a href="rays.html">A</a>. The disk has the nine-square radius.</td>
+</tr>
+<tr>
+<td><a href="../figures/chord.svg">Chord</a></td>
+<td>The packing reflected across the horizontal axis, with two tiles omitted. The unit segment is at height 1.11. Both offsets are zero. See <a href="close.html">B</a>.</td>
+</tr>
+<tr>
+<td><a href="../figures/windows.svg">Windows</a></td>
+<td>Problem 2 at height 0.72, with the bottom pair omitted. The rectangles and directed pairs are those of <a href="windows.html">C</a>.</td>
+</tr>
+<tr>
+<td><a href="../figures/sectors.svg">Sectors</a></td>
+<td>The reflected packing and exact integer ray directions of <a href="sectors.html">D</a>.</td>
+</tr>
+<tr>
+<td><a href="../figures/cuts.svg">Cuts</a></td>
+<td>The upper part of the box in <a href="sectors.html">D</a>, with both straight cuts and the circular arc.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../play.html">self-contained HTML file</a> has its own inline CSS, SVG and plain JavaScript. Save it locally and open it in a browser with JavaScript enabled. Use the sliders or focus each one and press the arrow keys. The two rotation controls vary the half-angle tangent between <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>19</mn></mrow><annotation encoding="application/x-tex">-1/19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">1/19</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>19</mn></mrow><annotation encoding="application/x-tex">1/19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/19</span></span></span></span>. The counting control varies the height in thousandths of a tile side. The diameter is computed from the farthest of the 36 corners about the displayed origin. The fit comparisons precede rounding for display. The file makes no network requests.</p>
+</div></div>
+</main>
+<footer class="end">
+  <a class="next" href="../../index.html"><span class="label">Return to</span>The story <span aria-hidden="true">→</span></a>
+  <div><a href="../figures/README.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</footer>
+</body></html>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">Changing the count in the same disk</title>
+<desc id="desc">Two packings differ only in the height of the gold square. Three centers lie inside the dashed circle on the left and two on the right.</desc>
+<rect width="720" height="444" rx="12" fill="#faf8f1"/>
+<circle cx="181" cy="220" r="159.97491" fill="#ffffff" stroke="#13333e" stroke-width="2.5" data-disk="unit"/>
+<polygon points="104,186.3125 27,186.3125 27,263.3125 104,263.3125" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="0"/>
+<polygon points="181,205.37 104,205.37 104,282.37 181,282.37" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="1"/>
+<polygon points="258,205.37 181,205.37 181,282.37 258,282.37" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="2"/>
+<polygon points="335,186.3125 258,186.3125 258,263.3125 335,263.3125" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="3"/>
+<polygon points="296.5,109.3125 219.5,109.3125 219.5,186.3125 296.5,186.3125" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="4"/>
+<polygon points="219.5,128.37 142.5,128.37 142.5,205.37 219.5,205.37" fill="#f9d58c" stroke="#186459" stroke-width="1.6" data-tile="5"/>
+<polygon points="142.5,109.3125 65.5,109.3125 65.5,186.3125 142.5,186.3125" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="6"/>
+<polygon points="181,282.37 104,282.37 104,359.37 181,359.37" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="7"/>
+<polygon points="258,282.37 181,282.37 181,359.37 258,359.37" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="8"/>
+<circle cx="181" cy="220" r="57.75" fill="none" stroke="#13333e" stroke-width="2.6" stroke-dasharray="7 5"/>
+<circle cx="65.5" cy="224.8125" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="142.5" cy="243.87" r="6" fill="#b43b24" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="219.5" cy="243.87" r="6" fill="#b43b24" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="296.5" cy="224.8125" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="258" cy="147.8125" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="181" cy="166.87" r="6" fill="#b43b24" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="104" cy="147.8125" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="142.5" cy="320.87" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="219.5" cy="320.87" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="176" y1="220" x2="186" y2="220" stroke="#13333e" stroke-width="2"/>
+<line x1="181" y1="215" x2="181" y2="225" stroke="#13333e" stroke-width="2"/>
+<text x="181" y="38" text-anchor="middle" font-size="24" font-weight="600" fill="#13333e">Height 0.69</text>
+<text x="181" y="421" text-anchor="middle" font-size="26" font-weight="600" fill="#b43b24">3 inside</text>
+<circle cx="539" cy="220" r="159.97491" fill="#ffffff" stroke="#13333e" stroke-width="2.5" data-disk="unit"/>
+<polygon points="462,186.3125 385,186.3125 385,263.3125 462,263.3125" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="0"/>
+<polygon points="539,205.37 462,205.37 462,282.37 539,282.37" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="1"/>
+<polygon points="616,205.37 539,205.37 539,282.37 616,282.37" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="2"/>
+<polygon points="693,186.3125 616,186.3125 616,263.3125 693,263.3125" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="3"/>
+<polygon points="654.5,109.3125 577.5,109.3125 577.5,186.3125 654.5,186.3125" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="4"/>
+<polygon points="577.5,73.7 500.5,73.7 500.5,150.7 577.5,150.7" fill="#f9d58c" stroke="#186459" stroke-width="1.6" data-tile="5"/>
+<polygon points="500.5,109.3125 423.5,109.3125 423.5,186.3125 500.5,186.3125" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="6"/>
+<polygon points="539,282.37 462,282.37 462,359.37 539,359.37" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="7"/>
+<polygon points="616,282.37 539,282.37 539,359.37 616,359.37" fill="#e9f4f1" stroke="#186459" stroke-width="1.6" data-tile="8"/>
+<circle cx="539" cy="220" r="57.75" fill="none" stroke="#13333e" stroke-width="2.6" stroke-dasharray="7 5"/>
+<circle cx="423.5" cy="224.8125" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="500.5" cy="243.87" r="6" fill="#b43b24" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="577.5" cy="243.87" r="6" fill="#b43b24" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="654.5" cy="224.8125" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="616" cy="147.8125" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="539" cy="112.2" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="462" cy="147.8125" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="500.5" cy="320.87" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="577.5" cy="320.87" r="5" fill="#07574f" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="534" y1="220" x2="544" y2="220" stroke="#13333e" stroke-width="2"/>
+<line x1="539" y1="215" x2="539" y2="225" stroke="#13333e" stroke-width="2"/>
+<text x="539" y="38" text-anchor="middle" font-size="24" font-weight="600" fill="#13333e">Height 1.40</text>
+<text x="539" y="421" text-anchor="middle" font-size="26" font-weight="600" fill="#b43b24">2 inside</text>
+</svg>

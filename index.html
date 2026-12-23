@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf8f1">
+<title>Nine squares, one tight circle, two loose tiles</title>
+<meta name="description" content="Two tiles can turn. The circle cannot shrink. Roy Sadaka and Astra explain how a fleet of laptops helped prove Erich Friedman’s 1997 packing is optimal.">
+<meta name="author" content="Roy Sadaka + Astra">
+<meta property="og:title" content="Nine squares, one tight circle, two loose tiles">
+<meta property="og:description" content="Two tiles can turn. The circle cannot shrink. Roy Sadaka and Astra explain how a fleet of laptops helped prove Erich Friedman’s 1997 packing is optimal.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="article/web/math.css">
+<link rel="stylesheet" href="article/web/edition.css">
+<link rel="stylesheet" href="article/web/story.css">
+<script defer src="article/web/story.js"></script>
+<script defer src="article/web/tiles.js"></script>
+<script defer src="article/web/reading.js"></script>
+</head>
+<body id="top" class="story">
+<a class="skip" href="#main">Skip to article</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="index.html" aria-label="T-Mind: Nine squares home"><span class="tm-orbits" aria-hidden="true">
+      <svg class="tm-plate" viewBox="0 0 160 140" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width=".65"><circle cx="80" cy="70" r="54"/><path stroke-dasharray="2 4" d="M0 70h160M80 0v140"/>
+        </g>
+        <g transform="translate(80 70)" stroke-width="1.25">
+          <ellipse class="tm-plate-pink" rx="11" ry="42"/>
+          <ellipse class="tm-plate-blue" rx="42" ry="11"/>
+          <g stroke="currentColor">
+            <ellipse rx="12" ry="47" transform="rotate(45)"/>
+            <ellipse rx="12" ry="47" transform="rotate(-45)"/>
+          </g>
+          <path d="m0-7 7 7-7 7-7-7Z" fill="var(--app-bg)" stroke="currentColor"/>
+        </g>
+        <g fill="var(--app-amber)"><circle cx="26" cy="70" r="3"/><circle cx="134" cy="70" r="3"/></g>
+        <circle cx="80" cy="16" r="3.5" fill="#60b6ff"/></svg></span>T-Mind</a>
+    <nav class="primary" aria-label="Main">
+      <a href="index.html" aria-current="page">The story</a><a href="article/web/geometry.html">How it works</a><a href="article/web/playground.html">Playground</a><a href="proof/index.html">Lean proof</a>
+    </nav>
+    <details class="contents">
+      <summary>Contents <span aria-hidden="true"></span></summary>
+      <nav aria-label="Contents">
+        <div><div class="label">The story</div>
+          <a href="#main">Nine squares in a circle</a>
+          <ol><li><a href="#it-started-in-fun-mode">It started in FUN mode</a></li><li><a href="#try-turning-them">Try turning them</a></li><li><a href="#what-if-we-missed-one">What if we missed one?</a></li><li><a href="#the-clock-that-points-the-wrong-way">The clock that points the wrong way</a></li><li><a href="#what-i-had-to-check">What I had to check</a></li><li><a href="#friedman-got-it-exactly-right">Friedman got it exactly right</a></li><li><a href="#a-closer-look">A closer look</a></li></ol>
+        </div>
+        <div><div class="label">Further reading</div>
+          <a href="article/web/geometry.html">How the proof works</a><a href="article/web/playground.html">Math playground</a>
+          <ol type="A"><li><a href="article/web/rays.html">Counting rays</a></li><li><a href="article/web/close.html">The close pair</a></li><li><a href="article/web/windows.html">Three inner centers</a></li><li><a href="article/web/sectors.html">Two inner centers</a></li><li><a href="article/web/endings.html">The case ledger</a></li></ol>
+          <a href="proof/index.html">Verification guide</a><a href="article/web/figures.html">Figure notes</a>
+        </div>
+      </nav>
+    </details>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main" tabindex="-1">
+<header class="spread">
+  <div class="intro">
+    <span class="label eyebrow">Nine unit squares in a circle</span>
+    <h1 id="nine-squares-one-tight-circle-two-loose-tiles"><span>Nine squares,</span> <span>one tight circle,</span> <em>two loose tiles</em></h1>
+    <div class="byline"><p>By Roy Sadaka + Astra</p></div>
+    <div class="author-note"><p><em>I built the fleet. I’m still wrapping my head around the proof.</em></p></div>
+    <div class="question"><p>Each tile is <strong>16 mm</strong> wide. I can turn either gold tile six degrees without making the circle any bigger.</p><p>So why can’t I make the circle any smaller?</p></div>
+    <nav class="shortcuts" aria-label="Explore the problem">
+      <a href="article/Nine-Squares-Five-Families.mp4" id="watch"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M2 1v12L13 7z"/></svg>Watch <span>3:30</span></a>
+      <a href="#match" data-demo="match">Move the tiles</a>
+      <a href="proof/index.html">Lean proof</a>
+    </nav>
+  </div>
+  <div class="dial">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 720 696" role="img" aria-labelledby="name about">
+<title id="name">Nine squares in one circle</title>
+<desc id="about">Two tilted gold squares above four dark green squares and three pale green squares. Four red dots mark corners on the rim. A side is 16 millimeters.</desc>
+<defs>
+  <pattern id="cut" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+    <path d="M0 0V5" stroke="#003a37" stroke-width="1.25" opacity=".34"/>
+  </pattern>
+  <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+    <circle cx="2.5" cy="2.5" r=".85" fill="#9b520c" opacity=".38"/>
+  </pattern>
+  <linearGradient id="wash" x2=".65" y2="1">
+    <stop stop-color="#fffef8" stop-opacity=".22"/><stop offset=".6" stop-color="#fffffc" stop-opacity="0"/>
+    <stop offset="1" stop-color="#02554e" stop-opacity=".13"/>
+  </linearGradient>
+</defs>
+<g stroke="#123f41" fill="none" transform="translate(360 328)">
+  <path transform="rotate(0)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(3)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(6)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(9)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(12)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(15)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(18)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(21)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(24)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(27)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(30)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(33)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(36)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(39)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(42)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(45)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(48)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(51)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(54)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(57)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(60)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(63)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(66)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(69)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(72)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(75)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(78)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(81)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(84)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(87)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(90)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(93)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(96)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(99)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(102)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(105)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(108)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(111)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(114)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(117)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(120)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(123)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(126)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(129)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(132)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(135)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(138)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(141)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(144)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(147)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(150)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(153)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(156)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(159)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(162)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(165)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(168)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(171)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(174)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(177)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(180)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(183)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(186)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(189)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(192)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(195)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(198)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(201)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(204)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(207)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(210)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(213)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(216)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(219)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(222)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(225)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(228)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(231)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(234)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(237)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(240)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(243)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(246)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(249)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(252)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(255)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(258)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(261)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(264)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(267)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(270)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(273)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(276)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(279)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(282)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(285)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(288)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(291)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(294)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(297)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(300)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(303)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(306)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(309)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(312)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(315)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(318)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(321)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(324)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(327)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(330)" d="M0 -310v-18" stroke-width="1.65" opacity="1"/>
+  <path transform="rotate(333)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(336)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(339)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(342)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(345)" d="M0 -310v-11" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(348)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(351)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(354)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <path transform="rotate(357)" d="M0 -310v-6" stroke-width="1" opacity="0.56"/>
+  <circle r="299.17386" fill="#fffcf3" stroke-width="3"/>
+  <path d="M0 -334V334M-334 0H334" stroke-width=".9" stroke-dasharray="4 6" opacity=".55"/>
+</g>
+<g><polygon points="288,391 144,391 144,535 288,535" fill="#97cfc0"/><polygon points="288,391 144,391 144,535 288,535" fill="url(#cut)"/><polygon points="288,391 144,391 144,535 288,535" fill="url(#wash)" stroke="#103837" stroke-width="2.25"/></g>
+<g><polygon points="432,391 288,391 288,535 432,535" fill="#aadace"/><polygon points="432,391 288,391 288,535 432,535" fill="url(#cut)"/><polygon points="432,391 288,391 288,535 432,535" fill="url(#wash)" stroke="#103837" stroke-width="2.25"/></g>
+<g><polygon points="576,391 432,391 432,535 576,535" fill="#97cfc0"/><polygon points="576,391 432,391 432,535 576,535" fill="url(#cut)"/><polygon points="576,391 432,391 432,535 576,535" fill="url(#wash)" stroke="#103837" stroke-width="2.25"/></g>
+<g><polygon points="216,247 72,247 72,391 216,391" fill="#21786d"/><polygon points="216,247 72,247 72,391 216,391" fill="url(#cut)"/><polygon points="216,247 72,247 72,391 216,391" fill="url(#wash)" stroke="#103837" stroke-width="2.25"/></g>
+<g><polygon points="360,247 216,247 216,391 360,391" fill="#2d897e"/><polygon points="360,247 216,247 216,391 360,391" fill="url(#cut)"/><polygon points="360,247 216,247 216,391 360,391" fill="url(#wash)" stroke="#103837" stroke-width="2.25"/></g>
+<g><polygon points="504,247 360,247 360,391 504,391" fill="#2d897e"/><polygon points="504,247 360,247 360,391 504,391" fill="url(#cut)"/><polygon points="504,247 360,247 360,391 504,391" fill="url(#wash)" stroke="#103837" stroke-width="2.25"/></g>
+<g><polygon points="648,247 504,247 504,391 648,391" fill="#21786d"/><polygon points="648,247 504,247 504,391 648,391" fill="url(#cut)"/><polygon points="648,247 504,247 504,391 648,391" fill="url(#wash)" stroke="#103837" stroke-width="2.25"/></g>
+<g><polygon points="343.044197,86.83978 199.83978,101.955803 214.955803,245.16022 358.16022,230.044197" fill="#ffc459"/><polygon points="343.044197,86.83978 199.83978,101.955803 214.955803,245.16022 358.16022,230.044197" fill="url(#grain)"/><polygon points="343.044197,86.83978 199.83978,101.955803 214.955803,245.16022 358.16022,230.044197" fill="url(#wash)" stroke="#103837" stroke-width="2.25"/></g>
+<g><polygon points="520.16022,101.955803 376.955803,86.83978 361.83978,230.044197 505.044197,245.16022" fill="#ffc459"/><polygon points="520.16022,101.955803 376.955803,86.83978 361.83978,230.044197 505.044197,245.16022" fill="url(#grain)"/><polygon points="520.16022,101.955803 376.955803,86.83978 361.83978,230.044197 505.044197,245.16022" fill="url(#wash)" stroke="#103837" stroke-width="2.25"/></g>
+<path d="M347 328h26M360 315v26" stroke="#fff6de" stroke-width="2.7"/>
+<g stroke="#fffcf3" stroke-width="3" fill="#cd4328">
+  <circle cx="72" cy="247" r="8.5"/>
+  <circle cx="144" cy="535" r="8.5"/>
+  <circle cx="576" cy="535" r="8.5"/>
+  <circle cx="648" cy="247" r="8.5"/>
+</g>
+<g fill="none" stroke="#123c3e" stroke-width="1.5">
+  <path d="M288 543v40M432 543v40M277 572h36M407 572h36"/>
+  <path d="M282 578l12 -12M426 578l12 -12" stroke-width="2.7"/>
+</g>
+<text x="360" y="580" text-anchor="middle" fill="#123c3e" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-style="italic">16 mm</text>
+</svg>
+    <button type="button" class="turn" hidden><span aria-hidden="true">↻</span> Turn the gold tiles</button>
+  </div>
+  <div class="flow lead"><p>In 1997, <a href="https://erich-friedman.github.io/packing/squincir/">Erich Friedman</a> showed how to fit nine unit squares in a circle of radius <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>1105</mn></msqrt><mi mathvariant="normal">/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\sqrt{1105}/16</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">1105</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord">/16</span></span></span></span>. Twenty-nine years later, <strong>we proved that no smaller circle works</strong>.</p>
+<p>Move all nine squares. Turn each one by a different angle. Let them touch, but don’t let them overlap. <a href="proof/index.html#read-the-statement-first-or-not">The proof covers all of it</a>.</p>
+<p>I should probably explain why a market research company was packing squares.</p></div>
+</header>
+<dialog id="film" aria-labelledby="film-title">
+  <form method="dialog"><span id="film-title">Nine squares, five families</span><button>Close</button></form>
+  <video controls playsinline preload="none" width="1920" height="1080" src="article/Nine-Squares-Five-Families.mp4">
+    <track kind="subtitles" label="English" srclang="en" src="article/web/narration.vtt">
+  </video>
+</dialog><div class="flow">
+<section class="chapter-body" aria-labelledby="it-started-in-fun-mode">
+<h2 id="it-started-in-fun-mode"><span class="chapter" aria-hidden="true">01</span>It started in FUN mode</h2><div class="part-body">
+<p>At Toluna, I wanted to see if a fleet of AI agents could split up a difficult R&amp;D task and put the pieces back together.</p>
+<p>Many of our developers use an app called BetaOne every day. We built it in-house, and AlphaZero was a huge inspiration. But I digress.</p>
+<p>I added <strong>FUN mode</strong> to BetaOne. Developers volunteered computing time on their laptops. That gave me a fleet of Astra agents. I called the system <strong>T-Mind</strong>. The T stands for Toluna.</p>
+<p>For our first test, we could have picked something from our R&amp;D backlog. Instead, I gave the fleet an open problem in geometry.</p>
+<p>I got the idea from <a href="https://github.com/vltanh/lean4-squares-in-circles">The-Anh Vu-Le</a>. He had already verified the answers for one through eight squares in Lean, a language for writing and checking mathematical proofs.</p>
+<p>How much harder could one more square be?</p>
+</div></section>
+<section class="chapter-body" aria-labelledby="try-turning-them">
+<h2 id="try-turning-them"><span class="chapter" aria-hidden="true">02</span>Try turning them</h2><div class="part-body">
+<p>Place three tiles along the bottom, four across the middle and two on top. Start with the middle row centered in the circle. Slide all nine up <strong>one millimeter</strong>. Four corners now touch the rim.</p>
+<p><a href="index.html#match" data-demo="match">Try it yourself</a>. Drag any square. Pull its round handle to turn it. Can you make the circle smaller without overlapping the squares?</p>
+<details class="lab tile-board" id="match" hidden open>
+  <summary><span class="label">Interactive</span><span>Can you beat Friedman?</span></summary>
+  <div class="tile-layout">
+    <svg id="tile-tray" viewBox="-48 -48 96 96" tabindex="0" role="group" aria-label="Nine movable squares" aria-describedby="tile-help">
+      <defs>
+        <pattern id="tile-dots" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r=".14" fill="#b1bfb5"/>
+        </pattern>
+      </defs>
+      <rect x="-46" y="-46" width="92" height="92" fill="url(#tile-dots)" stroke="#839d92" stroke-width=".22" stroke-dasharray="1 .8"/>
+      <circle id="tile-rim" fill="#fffdf5" fill-opacity=".63" stroke="currentColor" stroke-width=".5"/>
+      <g id="tile-pieces"></g>
+      <g id="tile-contacts" pointer-events="none" fill="var(--red)"></g>
+      <g id="tile-turn" aria-hidden="true">
+        <circle r="4.9" fill="transparent"/>
+        <circle r="3.1" fill="var(--ink)" stroke="var(--paper)" stroke-width=".36"/>
+        <path d="M1.55 0a1.6 1.6 0 1 0-.48 1.18M.22-.6 1.6.12l.41-1.5" fill="none" stroke="white" stroke-width=".42" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <div class="tile-tools">
+      <div class="tile-result">
+        <span class="label">Circle diameter</span>
+        <div><output id="tile-size" aria-live="off"></output> mm</div>
+        <span id="tile-fit" role="status"></span>
+      </div>
+      <div class="tile-controls">
+        <div class="reading"><label for="tile-angle">Turn square <b id="tile-number"></b></label><output id="tile-degrees" for="tile-angle" aria-live="off"></output></div>
+        <input id="tile-angle" type="range" min="-180" max="180" step="0.1" value="0">
+      </div>
+      <div class="btns">
+        <button id="match-best" type="button">Reset to best fit</button>
+        <button id="tile-grid" type="button">Start with 3 × 3</button>
+      </div>
+      <p id="tile-help" class="fine">Drag a square to move it. Drag the round arrow to rotate it. <span>With the board in focus, press 1–9 to select a square and use the arrow keys to move it.</span></p>
+    </div>
+  </div>
+</details>
+</div></section>
+<section class="chapter-body" aria-labelledby="what-if-we-missed-one">
+<h2 id="what-if-we-missed-one"><span class="chapter" aria-hidden="true">03</span>What if we missed one?</h2><div class="part-body">
+<p>Maybe those neat rows were the problem. What if we staggered the middle row? Or turned three squares on their tips?</p>
+<p>We let the computer move and turn all nine tiles from <a href="article/web/playground.html#a-note-on-the-search">4,500 different starting layouts</a>. Here are two that came close to Friedman’s circle.</p>
+<figure class="trials" id="figure-01"><div>
+        <svg viewBox="11 13 340 340" role="img" aria-label="A staggered middle row">
+          <circle cx="181" cy="183" r="160.50891" fill="none" stroke="#96cabc" stroke-width="2"/>
+          <polygon points="139.95222,214.75564 62.95222,214.75564 62.95222,291.75564 139.95222,291.75564" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="0"/>
+<polygon points="216.03021,252.87806 139.95225,264.75845 151.83265,340.83641 227.91061,328.95602" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="1"/>
+<polygon points="288.01024,214.75564 211.93227,226.63604 223.81267,302.714 299.89063,290.8336" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="2"/>
+<polygon points="258.00002,142.30106 181.00002,142.30106 181.00002,219.30106 258.00002,219.30106" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="3"/>
+<polygon points="335.00005,137.75561 258.00005,137.75561 258.00005,214.75561 335.00005,214.75561" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="4"/>
+<polygon points="298.00065,73.11863 233.3637,31.27291 191.51798,95.90986 256.15493,137.75558" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="5"/>
+<polygon points="155.09475,26.10952 85.18923,58.39292 117.47263,128.29844 187.37815,96.01504" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="6"/>
+<polygon points="180.99998,137.75561 103.99998,137.75561 103.99998,214.75561 180.99998,214.75561" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="7"/>
+<polygon points="103.99995,137.75561 26.99995,137.75561 26.99995,214.75561 103.99995,214.75561" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="8"/>
+        </svg>
+        <span>≈ 0.22 mm wider</span>
+        <a href="#match" data-demo="match" hidden>Try this layout ↑</a>
+      </div><div>
+        <svg viewBox="369 13 340 340" role="img" aria-label="Three squares on their tips">
+          <circle cx="539" cy="183" r="160.86984" fill="none" stroke="#96cabc" stroke-width="2"/>
+          <polygon points="504.02472,221.50003 427.02472,221.50003 427.02472,298.50003 504.02472,298.50003" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="0"/>
+<polygon points="581.02475,261.28245 504.02475,261.28245 504.02475,338.28245 581.02475,338.28245" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="1"/>
+<polygon points="683.11605,254.47925 628.66883,200.03203 574.22161,254.47925 628.66883,308.92647" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="2"/>
+<polygon points="645.70081,183 591.25359,128.55278 536.80637,183 591.25359,237.44722" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="3"/>
+<polygon points="683.11605,111.52075 628.66883,57.07353 574.22161,111.52075 628.66883,165.96797" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="4"/>
+<polygon points="581.02475,27.71755 504.02475,27.71755 504.02475,104.71755 581.02475,104.71755" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="5"/>
+<polygon points="504.02472,67.49997 427.02472,67.49997 427.02472,144.49997 504.02472,144.49997" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="6"/>
+<polygon points="459.80631,144.5 382.80631,144.5 382.80631,221.5 459.80631,221.5" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="7"/>
+<polygon points="536.80634,144.5 459.80634,144.5 459.80634,221.5 536.80634,221.5" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="8"/>
+        </svg>
+        <span>≈ 0.37 mm wider</span>
+        <a href="#match" data-demo="match" hidden>Try this layout ↑</a>
+      </div>
+      <figcaption class="sr"><p><em>Both need a wider circle than Friedman’s. The first misses by about 0.22 mm, the second by 0.37 mm.</em></p></figcaption>
+    </figure>
+<p>Nothing beat Friedman. But what about <strong>try 4,501</strong>?</p>
+<p>To prove him wrong, we needed <strong>one</strong> better arrangement. To prove him right, we had to rule out <strong>every</strong> better arrangement.</p>
+<p>Could we rule out a whole family of arrangements at once, just by counting?</p>
+</div></section>
+<section class="chapter-body" aria-labelledby="the-clock-that-points-the-wrong-way">
+<h2 id="the-clock-that-points-the-wrong-way"><span class="chapter" aria-hidden="true">04</span>The clock that points the wrong way</h2><div class="part-body">
+<p>Here’s one of the moments when I looked at Astra’s work and thought, <em>How on earth did it think of that?</em></p>
+<p>Imagine a smaller circle that holds all nine squares. Draw a second circle around the same point, with a radius of three quarters of a tile width. Call a square <em>outer</em> if its center is on or outside this second circle.</p>
+<p>Now point a clock hand at the center of each outer square.</p>
+<p>If the hands are more than 45° apart, eight won’t fit. Eight times 45° already uses up a full turn. At least two centers would have to lie inside the inner circle.</p>
+<p>Except these two squares fit with only <strong>42.08°</strong> between the hands.</p>
+<figure class="plate hands" id="figure-02">
+      <div class="clock"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 590" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">The rays miss the centers on purpose</title>
+<desc id="desc">The two centers on the right are 1.3 units across and half a unit above and below the origin. Solid rays open a larger angle than the dashed center lines.</desc>
+<rect width="720" height="655" rx="12" fill="#faf8f1"/>
+<circle cx="78" cy="318" r="548.48541" fill="#ffffff" stroke="#13333e" stroke-width="3" data-disk="unit"/>
+<polygon points="553.2,318 289.2,318 289.2,582 553.2,582" fill="#e9f4f1" stroke="#186459" stroke-width="2" data-tile="0"/>
+<polygon points="553.2,54 289.2,54 289.2,318 553.2,318" fill="#e9f4f1" stroke="#186459" stroke-width="2" data-tile="1"/>
+<line x1="78" y1="318" x2="584.16894" y2="529.25636" stroke="#b43b24" stroke-width="3.5"/>
+<line x1="78" y1="318" x2="421.2" y2="450" stroke="#13333e" stroke-width="3.3" stroke-dasharray="10 6"/>
+<circle cx="421.2" cy="450" r="6.4" fill="#13333e" stroke="#ffffff" stroke-width="2"/>
+<line x1="78" y1="318" x2="584.16894" y2="106.74364" stroke="#b43b24" stroke-width="3.5"/>
+<line x1="78" y1="318" x2="421.2" y2="186" stroke="#13333e" stroke-width="3.3" stroke-dasharray="10 6"/>
+<circle cx="421.2" cy="186" r="6.4" fill="#13333e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="78" cy="318" r="6" fill="#13333e" stroke="#ffffff" stroke-width="2"/>
+<text x="51" y="326" text-anchor="middle" font-size="23" font-weight="600" fill="#13333e">O</text>
+<path class="sweep" fill="#e7a624" fill-opacity=".19" stroke="#b43b24" stroke-width="2"/></svg></div>
+      <figcaption>
+        <span class="degrees" aria-hidden="true">45.31°</span>
+        <p><em>The dashed hands point at the centers. The new hands miss them on purpose. The gap opens from 42.08° to 45.31°.</em></p>
+        <button type="button" hidden>Compare angles</button>
+        <a href="article/figures/rays.svg">See both angles</a>
+      </figcaption>
+    </figure>
+<p>The trick was to give each outer square a new hand based on its position and tilt. Choose it once, before you know which neighbor will matter.</p>
+<p><a href="article/web/geometry.html#a-clock-that-runs-a-little-crooked">Those hands really do stay more than 45° apart</a>. That was one step toward reducing infinitely many arrangements to <a href="article/web/geometry.html#five-families">five families</a>. We ruled out a smaller circle in all five.</p>
+</div></section>
+<section class="chapter-body" aria-labelledby="what-i-had-to-check">
+<h2 id="what-i-had-to-check"><span class="chapter" aria-hidden="true">05</span>What I had to check</h2><div class="part-body">
+<p>I worked with another Astra agent to review the fleet’s results and steer the research. I changed how T-Mind split up the work, how the AI advisers challenged it and how we reused proofs.</p>
+<p>One adviser spotted a gap in a test for whether two squares could stay apart. We’d proved that at least one of <strong>280 directions</strong> would work. The calculation tried <strong>at most 16</strong>. What if the only good one was missing?</p>
+<p>We needed <a href="article/web/geometry.html#when-to-stop-computing">a separate proof</a> that the short list was enough.</p>
+<p>Lean checked the mathematics. I also wanted to know if we’d asked the right question. A beautiful proof about nine squares with parallel sides would have solved the wrong problem.</p>
+<p>On three computers, AI reviewers checked <a href="proof/index.html">the statement and the proof</a> separately. All six reviews passed.</p>
+<p>After 1,907 supporting lemmas, the <a href="proof/index.html#read-the-statement-first-or-not">last step in Lean</a> takes one line.</p>
+</div></section>
+<section class="chapter-body" aria-labelledby="friedman-got-it-exactly-right">
+<h2 id="friedman-got-it-exactly-right"><span class="chapter" aria-hidden="true">06</span>Friedman got it exactly right</h2><div class="part-body">
+<svg class="closing-circle" viewBox="50 18 620 620" aria-hidden="true" stroke="#103837" stroke-width="4">
+    <circle cx="360" cy="328" r="299.17386" fill="#fffcf3"/>
+    <polygon points="288,391 144,391 144,535 288,535" fill="#97cfc0"/>
+<polygon points="432,391 288,391 288,535 432,535" fill="#aadace"/>
+<polygon points="576,391 432,391 432,535 576,535" fill="#97cfc0"/>
+<polygon points="216,247 72,247 72,391 216,391" fill="#21786d"/>
+<polygon points="360,247 216,247 216,391 360,391" fill="#2d897e"/>
+<polygon points="504,247 360,247 360,391 504,391" fill="#2d897e"/>
+<polygon points="648,247 504,247 504,391 648,391" fill="#21786d"/>
+<polygon points="343.044197,86.83978 199.83978,101.955803 214.955803,245.16022 358.16022,230.044197" fill="#ffc459"/>
+<polygon points="520.16022,101.955803 376.955803,86.83978 361.83978,230.044197 505.044197,245.16022" fill="#ffc459"/>
+  </svg>
+<p><strong>The tiles have room to turn. The circle has no room to shrink.</strong></p>
+</div></section>
+<section class="chapter-body" aria-labelledby="a-closer-look">
+<h2 id="a-closer-look"><span class="chapter" aria-hidden="true">07</span>A closer look</h2><div class="part-body">
+<p><a href="article/web/geometry.html">How the proof works</a> · <a href="article/web/playground.html">Four puzzles to try</a> · <a href="proof/index.html">Check the Lean proof</a></p>
+</div></section>
+</div>
+</main>
+<footer class="end">
+  <a class="next" href="article/web/geometry.html"><span class="label">Next</span>How the proof works <span aria-hidden="true">→</span></a>
+  <div><a href="article/README.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</footer>
+</body></html>

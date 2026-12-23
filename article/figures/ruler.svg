@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 508" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">Measuring the gap between two shadows</title>
+<desc id="desc">On a horizontal ruler the upright green square spans minus 0.90 to 0.10. The tilted gold square spans 0.25 to 1.65. The gap between the shadows is 0.15.</desc>
+<rect width="720" height="508" rx="12" fill="#faf8f1"/>
+<polygon points="79.5,375 299.5,375 299.5,320 189.5,210 79.5,320" fill="#186459" stroke="none" stroke-width="2" fill-opacity=".065"/>
+<line x1="79.5" y1="320" x2="79.5" y2="375" stroke="#186459" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="299.5" y1="320" x2="299.5" y2="375" stroke="#186459" stroke-width="2.4" stroke-dasharray="6 5"/>
+<polygon points="332.5,375 640.5,375 640.5,166 486.5,188 332.5,210" fill="#884d05" stroke="none" stroke-width="2" fill-opacity=".065"/>
+<line x1="332.5" y1="210" x2="332.5" y2="375" stroke="#884d05" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="640.5" y1="166" x2="640.5" y2="375" stroke="#884d05" stroke-width="2.4" stroke-dasharray="6 5"/>
+<polygon points="299.5,100 79.5,100 79.5,320 299.5,320" fill="#c9e7df" stroke="#186459" stroke-width="2.5" data-tile="0"/>
+<polygon points="464.5,34 332.5,210 508.5,342 640.5,166" fill="#f9d58c" stroke="#186459" stroke-width="2.5" data-tile="1"/>
+<line x1="181.5" y1="210" x2="197.5" y2="210" stroke="#13333e" stroke-width="2.5"/>
+<line x1="189.5" y1="202" x2="189.5" y2="218" stroke="#13333e" stroke-width="2.5"/>
+<line x1="478.5" y1="188" x2="494.5" y2="188" stroke="#13333e" stroke-width="2.5"/>
+<line x1="486.5" y1="180" x2="486.5" y2="196" stroke="#13333e" stroke-width="2.5"/>
+<line x1="30" y1="375" x2="692" y2="375" stroke="#13333e" stroke-width="2.5"/>
+<polygon points="699,375 685,368 685,382" fill="#13333e" stroke="none" stroke-width="2"/>
+<line x1="79.5" y1="375" x2="299.5" y2="375" stroke="#186459" stroke-width="11"/>
+<line x1="79.5" y1="363" x2="79.5" y2="387" stroke="#186459" stroke-width="3"/>
+<text x="79.5" y="418" text-anchor="middle" font-size="25" font-weight="600" fill="#186459">−0.90</text>
+<line x1="299.5" y1="363" x2="299.5" y2="387" stroke="#186459" stroke-width="3"/>
+<text x="287.5" y="418" text-anchor="end" font-size="25" font-weight="600" fill="#186459">0.10</text>
+<line x1="332.5" y1="375" x2="640.5" y2="375" stroke="#884d05" stroke-width="11"/>
+<line x1="332.5" y1="363" x2="332.5" y2="387" stroke="#884d05" stroke-width="3"/>
+<text x="344.5" y="418" text-anchor="start" font-size="25" font-weight="600" fill="#884d05">0.25</text>
+<line x1="640.5" y1="363" x2="640.5" y2="387" stroke="#884d05" stroke-width="3"/>
+<text x="640.5" y="418" text-anchor="middle" font-size="25" font-weight="600" fill="#884d05">1.65</text>
+<circle cx="277.5" cy="375" r="6.5" fill="#13333e" stroke="#ffffff" stroke-width="2"/>
+<text x="277.5" y="356" text-anchor="middle" font-size="24" font-weight="600" fill="#13333e">0</text>
+<line x1="299.5" y1="388" x2="299.5" y2="454" stroke="#b43b24" stroke-width="2"/>
+<line x1="332.5" y1="388" x2="332.5" y2="454" stroke="#b43b24" stroke-width="2"/>
+<line x1="304.5" y1="444" x2="327.5" y2="444" stroke="#b43b24" stroke-width="2.5"/>
+<polygon points="332.5,444 322.5,439 322.5,449" fill="#b43b24" stroke="none" stroke-width="2"/>
+<polygon points="299.5,444 309.5,439 309.5,449" fill="#b43b24" stroke="none" stroke-width="2"/>
+<text x="316" y="483" text-anchor="middle" font-size="26" font-weight="600" fill="#b43b24">Gap  0.15</text>
+</svg>

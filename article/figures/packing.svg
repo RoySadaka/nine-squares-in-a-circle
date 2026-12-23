@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 656" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">Two right triangles, one circle</title>
+<desc id="desc">Four red dots mark the contacts. From the center the upper left contact is 32 mm left and 9 mm up. The lower right one is 24 mm right and 23 mm down. The top two squares do not reach the rim.</desc>
+<rect width="720" height="656" rx="12" fill="#faf8f1"/>
+<circle cx="360" cy="328" r="299.17386" fill="#ffffff" stroke="#13333e" stroke-width="3" data-disk="unit"/>
+<polygon points="288,391 144,391 144,535 288,535" fill="#e9f4f1" stroke="#186459" stroke-width="2" data-tile="0"/>
+<polygon points="432,391 288,391 288,535 432,535" fill="#e9f4f1" stroke="#186459" stroke-width="2" data-tile="1"/>
+<polygon points="576,391 432,391 432,535 576,535" fill="#e9f4f1" stroke="#186459" stroke-width="2" data-tile="2"/>
+<polygon points="216,247 72,247 72,391 216,391" fill="#c9e7df" stroke="#186459" stroke-width="2" data-tile="3"/>
+<polygon points="360,247 216,247 216,391 360,391" fill="#c9e7df" stroke="#186459" stroke-width="2" data-tile="4"/>
+<polygon points="504,247 360,247 360,391 504,391" fill="#c9e7df" stroke="#186459" stroke-width="2" data-tile="5"/>
+<polygon points="648,247 504,247 504,391 648,391" fill="#c9e7df" stroke="#186459" stroke-width="2" data-tile="6"/>
+<polygon points="360,103 216,103 216,247 360,247" fill="#f9d58c" stroke="#186459" stroke-width="2" data-tile="7"/>
+<polygon points="504,103 360,103 360,247 504,247" fill="#f9d58c" stroke="#186459" stroke-width="2" data-tile="8"/>
+<line x1="360" y1="328" x2="72" y2="328" stroke="#13333e" stroke-width="2.5" stroke-dasharray="8 5"/>
+<line x1="72" y1="328" x2="72" y2="247" stroke="#13333e" stroke-width="2.5" stroke-dasharray="8 5"/>
+<line x1="360" y1="328" x2="72" y2="247" stroke="#b43b24" stroke-width="3.6"/>
+<line x1="85" y1="328" x2="85" y2="315" stroke="#13333e" stroke-width="2"/>
+<line x1="72" y1="315" x2="85" y2="315" stroke="#13333e" stroke-width="2"/>
+<line x1="360" y1="328" x2="576" y2="328" stroke="#13333e" stroke-width="2.5" stroke-dasharray="8 5"/>
+<line x1="576" y1="328" x2="576" y2="535" stroke="#13333e" stroke-width="2.5" stroke-dasharray="8 5"/>
+<line x1="360" y1="328" x2="576" y2="535" stroke="#b43b24" stroke-width="3.6"/>
+<line x1="563" y1="328" x2="563" y2="341" stroke="#13333e" stroke-width="2"/>
+<line x1="576" y1="341" x2="563" y2="341" stroke="#13333e" stroke-width="2"/>
+<text x="171" y="362" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e" stroke="#c9e7df" stroke-width="6" stroke-linejoin="round" paint-order="stroke">32</text>
+<text x="97" y="283" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e" stroke="#c9e7df" stroke-width="6" stroke-linejoin="round" paint-order="stroke">9</text>
+<text x="470" y="314" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e" stroke="#c9e7df" stroke-width="6" stroke-linejoin="round" paint-order="stroke">24</text>
+<text x="604" y="443" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">23</text>
+<text x="36" y="54" text-anchor="start" font-size="23" font-weight="600" fill="#536971">mm</text>
+<circle cx="360" cy="328" r="6" fill="#13333e" stroke="#ffffff" stroke-width="2"/>
+<text x="340" y="362" text-anchor="middle" font-size="22" font-weight="600" fill="#13333e" stroke="#c9e7df" stroke-width="6" stroke-linejoin="round" paint-order="stroke">O</text>
+<circle cx="72" cy="247" r="7" fill="#b43b24" stroke="#ffffff" stroke-width="2.4"/>
+<circle cx="144" cy="535" r="7" fill="#b43b24" stroke="#ffffff" stroke-width="2.4"/>
+<circle cx="576" cy="535" r="7" fill="#b43b24" stroke="#ffffff" stroke-width="2.4"/>
+<circle cx="648" cy="247" r="7" fill="#b43b24" stroke="#ffffff" stroke-width="2.4"/>
+</svg>

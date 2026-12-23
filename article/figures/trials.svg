@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">Two close competitors</title>
+<desc id="desc">Nine tiles with a staggered middle row on the left, and three nearly diamond-shaped orientations on the right. Each blue triangle joins three corners and encloses the center of its disk. The disks measure 66.705 and 66.855 mm across.</desc>
+<rect width="720" height="404" rx="12" fill="#faf8f1"/>
+<circle cx="181" cy="183" r="160.50891" fill="#ffffff" stroke="#13333e" stroke-width="2.5" data-disk="trial"/>
+<polygon points="139.95222,214.75564 62.95222,214.75564 62.95222,291.75564 139.95222,291.75564" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="0"/>
+<polygon points="216.03021,252.87806 139.95225,264.75845 151.83265,340.83641 227.91061,328.95602" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="1"/>
+<polygon points="288.01024,214.75564 211.93227,226.63604 223.81267,302.714 299.89063,290.8336" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="2"/>
+<polygon points="258.00002,142.30106 181.00002,142.30106 181.00002,219.30106 258.00002,219.30106" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="3"/>
+<polygon points="335.00005,137.75561 258.00005,137.75561 258.00005,214.75561 335.00005,214.75561" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="4"/>
+<polygon points="298.00065,73.11863 233.3637,31.27291 191.51798,95.90986 256.15493,137.75558" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="5"/>
+<polygon points="155.09475,26.10952 85.18923,58.39292 117.47263,128.29844 187.37815,96.01504" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="6"/>
+<polygon points="180.99998,137.75561 103.99998,137.75561 103.99998,214.75561 180.99998,214.75561" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="7"/>
+<polygon points="103.99995,137.75561 26.99995,137.75561 26.99995,214.75561 103.99995,214.75561" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="8"/>
+<polygon points="62.95222,291.75564 299.89063,290.8336 233.3637,31.27291" fill="none" stroke="#235286" stroke-width="2.6" stroke-dasharray="8 5" data-triangle="0"/>
+<circle cx="62.95222" cy="291.75564" r="6.2" fill="#235286" stroke="#ffffff" stroke-width="1.7"/>
+<circle cx="299.89063" cy="290.8336" r="6.2" fill="#235286" stroke="#ffffff" stroke-width="1.7"/>
+<circle cx="233.3637" cy="31.27291" r="6.2" fill="#235286" stroke="#ffffff" stroke-width="1.7"/>
+<circle cx="181" cy="183" r="8" fill="#ffffff" stroke="none" stroke-width="0"/>
+<line x1="174.8" y1="183" x2="187.2" y2="183" stroke="#13333e" stroke-width="2.5"/>
+<line x1="181" y1="176.8" x2="181" y2="189.2" stroke="#13333e" stroke-width="2.5"/>
+<text x="181" y="383" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">66.705 mm</text>
+<circle cx="539" cy="183" r="160.86984" fill="#ffffff" stroke="#13333e" stroke-width="2.5" data-disk="trial"/>
+<polygon points="504.02472,221.50003 427.02472,221.50003 427.02472,298.50003 504.02472,298.50003" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="0"/>
+<polygon points="581.02475,261.28245 504.02475,261.28245 504.02475,338.28245 581.02475,338.28245" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="1"/>
+<polygon points="683.11605,254.47925 628.66883,200.03203 574.22161,254.47925 628.66883,308.92647" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="2"/>
+<polygon points="645.70081,183 591.25359,128.55278 536.80637,183 591.25359,237.44722" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="3"/>
+<polygon points="683.11605,111.52075 628.66883,57.07353 574.22161,111.52075 628.66883,165.96797" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="4"/>
+<polygon points="581.02475,27.71755 504.02475,27.71755 504.02475,104.71755 581.02475,104.71755" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="5"/>
+<polygon points="504.02472,67.49997 427.02472,67.49997 427.02472,144.49997 504.02472,144.49997" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="6"/>
+<polygon points="459.80631,144.5 382.80631,144.5 382.80631,221.5 459.80631,221.5" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="7"/>
+<polygon points="536.80634,144.5 459.80634,144.5 459.80634,221.5 536.80634,221.5" fill="#e9f4f1" stroke="#186459" stroke-width="1.65" data-tile="8"/>
+<polygon points="427.02472,298.50003 683.11605,111.52075 427.02472,67.49997" fill="none" stroke="#235286" stroke-width="2.6" stroke-dasharray="8 5" data-triangle="1"/>
+<circle cx="427.02472" cy="298.50003" r="6.2" fill="#235286" stroke="#ffffff" stroke-width="1.7"/>
+<circle cx="683.11605" cy="111.52075" r="6.2" fill="#235286" stroke="#ffffff" stroke-width="1.7"/>
+<circle cx="427.02472" cy="67.49997" r="6.2" fill="#235286" stroke="#ffffff" stroke-width="1.7"/>
+<circle cx="539" cy="183" r="8" fill="#ffffff" stroke="none" stroke-width="0"/>
+<line x1="532.8" y1="183" x2="545.2" y2="183" stroke="#13333e" stroke-width="2.5"/>
+<line x1="539" y1="176.8" x2="539" y2="189.2" stroke="#13333e" stroke-width="2.5"/>
+<text x="539" y="383" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">66.855 mm</text>
+</svg>

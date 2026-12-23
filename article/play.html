@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What can move in the smallest disk? • Nine squares</title>
+<style>
+  :root {
+    --ink:#13333e; --gray:#49616a; --teal:#07574f; --rust:#ac301b; --sea:#e9f4f1;
+    --paper:#faf8f1; --line:#cddcd9; --blue:#235286;
+  }
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  body { margin:0; color:var(--ink); background:var(--paper);
+         font:1rem/1.45 system-ui, "DejaVu Sans", sans-serif; font-variant-numeric:tabular-nums }
+  main { max-width:1060px; margin:auto; padding:clamp(12px,3.5vw,38px) }
+  h1 { font:700 clamp(1.6rem,4.1vw,2.6rem)/1.14 Georgia, "Liberation Serif", serif;
+       letter-spacing:-.025em; margin:0 0 1rem }
+  header { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:1.05rem }
+  header p { margin:0; color:var(--gray); font-size:.9rem; font-weight:600 }
+  .switch { display:flex; padding:4px; gap:4px; border:1px solid #b9cfc9; border-radius:12px; background:#fff }
+  button { background:white; color:var(--teal); font:inherit; font-weight:650; cursor:pointer;
+           border:1px solid #8fb6af; padding:7px 12px; border-radius:8px; min-height:42px }
+  button:hover { background:var(--sea) }
+  button[aria-pressed] { flex:1; border:none; padding-inline:16px; white-space:nowrap }
+  button[aria-pressed=true] { background:var(--teal); color:white }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+  .panel { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(350px,1fr); align-items:start;
+           gap:clamp(16px,3vw,40px) }
+  figure { margin:0; align-self:center }
+  svg { display:block; width:100%; margin:auto; max-height:60vh }
+  figcaption { text-align:center; margin:.55rem auto 0; color:var(--gray); max-width:30em; font-size:.94rem }
+  section { padding:clamp(15px,2.4vw,25px); border-radius:16px; border:1px solid var(--line); background:white }
+  h2 { margin:0 0 .45rem; font-size:1.15rem; line-height:1.3 }
+  p { margin:0 0 1rem }
+  section p:last-child { margin-bottom:0 }
+  .control .reading,.datum { display:flex; justify-content:space-between; flex-wrap:wrap; column-gap:.7em; align-items:baseline }
+  .control .reading { font-size:.95em }
+  .control output { font-weight:700; color:var(--teal) }
+  input { accent-color:var(--teal) }
+  input[type=range] { display:block; width:100%; margin:0; cursor:pointer; height:36px }
+  .box { border:1px solid var(--line); border-radius:10px; padding:.75rem; margin:.5rem 0 .9rem;
+         background:#f9fcfb }
+  .datum { font-size:.94em; padding:.1rem 0; gap:0 .6em }
+  .datum strong { font-weight:650 }
+  .highlight { border-top:1px solid var(--line); margin-top:.4rem; padding-top:.4rem; color:var(--teal);
+               font-size:1.05em; font-weight:bold }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin:.3rem 0 .95rem; font-size:.9rem }
+  #slide .btns { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #slide .btns button { padding-inline:4px }
+  .check { display:flex; align-items:center; gap:.65em; padding-block:.5rem; font-weight:650; cursor:pointer }
+  .check input { width:20px; height:20px; margin:0; flex-shrink:0 }
+  .fine, footer { color:var(--gray); font-size:.88em; line-height:1.5 }
+  .fine { margin:.5rem 0 }
+  .too-big { color:var(--rust) }
+  .ok { color:var(--teal) }
+  #turns { padding-top:.5rem }
+  footer { margin:1.5rem 0 0; border-top:1px solid #b9cfc9; padding-top:.85rem }
+  @media(max-width:780px) {
+    .panel { display:block }
+    figure { background:var(--paper); padding-bottom:12px }
+    header { display:block; margin-bottom:.55rem }
+    header p { display:none }
+    main { max-width:520px }
+    svg { max-height:36vh; min-height:min(62vw,205px) }
+    figcaption { margin-top:.15rem; font-size:.85rem }
+    button[aria-pressed] { padding:5px; white-space:normal; font-size:.95rem }
+    h1 { margin-bottom:.7rem; text-align:center }
+    .datum { font-size:.9em }
+    section { padding:15px }
+    .btns button { flex:auto }
+  }
+  @media (max-width:780px) and (min-height:560px) {
+    figure { position:sticky; top:0; z-index:1 }
+    button, input { scroll-margin-top:47vh }
+  }
+  @media (max-width:400px) {
+    #slide .btns { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  }
+  @media (max-width:355px) {
+    body { font-size:.93rem }
+    .datum { flex-direction:column }
+    .control .reading { font-size:.92em }
+  }
+  @media print { button, .check, input {display:none !important} .panel {display:block}
+                 svg {max-height:40vh} section {margin-top:1em} }
+</style>
+</head>
+<body>
+<main>
+  <h1>What can move in the smallest disk?</h1>
+  <noscript><p>The controls need JavaScript. In the static example, use a row of four centered 1 mm above the disk center, a row of three below and two tiles above. Their minimum diameter is 66.483081 mm to six decimals. The two upper tiles can turn inside separate 18 mm boxes. The article has still drawings of both examples.</p></noscript>
+  <div id="app" hidden>
+    <header>
+      <div class="switch" role="group" aria-label="Choose an example">
+        <button id="match" aria-pressed="true" aria-controls="balance">Match the corners</button>
+        <button id="count" aria-pressed="false" aria-controls="slide">Count the centers</button>
+      </div>
+      <p>Nine squares · two experiments</p>
+    </header>
+    <div class="panel">
+      <figure>
+        <svg id="scene" viewBox="0 0 460 460" role="img" aria-labelledby="title description">
+          <title id="title">Nine square tiles inside a disk</title>
+          <desc id="description">Move the sliders for a geometric example.</desc>
+          <g id="drawing"></g>
+        </svg>
+        <figcaption id="caption"></figcaption>
+      </figure>
+
+      <section id="balance" aria-labelledby="balanceTitle">
+        <h2 id="balanceTitle">Which corners hit the rim?</h2>
+        <p>Each tile is 16 mm wide. Move all three rows together. Can you make four corners touch the circle at once?</p>
+        <div class="control">
+          <div class="reading"><label for="height">Height of the row of four</label><output id="heightValue" for="height" aria-live="off"></output></div>
+          <input type="range" id="height" min="0" max="2" step=".01" value="0">
+        </div>
+        <div class="box" role="status" aria-atomic="true">
+          <div class="fine">From the center to the farthest corner of each row:</div>
+          <div class="datum"><span>Row of four</span><strong id="dist4"></strong></div>
+          <div class="datum"><span>Row of three</span><strong id="dist3"></strong></div>
+          <div class="datum highlight"><span>Distance across the circle</span><strong id="diameter"></strong></div>
+          <div id="verdict" class="fine"></div>
+        </div>
+        <div class="btns">
+          <button id="best">Balance the rows</button>
+          <button id="reset">Start over</button>
+        </div>
+        <label class="check"><input id="loose" type="checkbox">Give the gold tiles room to turn</label>
+        <div id="turns" hidden>
+          <div class="control">
+            <div class="reading"><label for="turnL">Left tile</label><output id="leftValue" for="turnL" aria-live="off"></output></div>
+            <input id="turnL" type="range" min="-100" max="100" step="1" value="100">
+          </div>
+          <div class="control">
+            <div class="reading"><label for="turnR">Right tile</label><output id="rightValue" for="turnR" aria-live="off"></output></div>
+            <input id="turnR" type="range" min="-100" max="100" step="1" value="-100">
+          </div>
+          <p class="fine">Each gold center moves out 1 mm and up 1 mm. Each tile can turn inside its own 18 mm box. Watch the diameter as you turn just one.</p>
+        </div>
+        <p id="heightNote" class="fine">Height is measured from the disk center to the centers in the row. Positive means up.</p>
+      </section>
+
+      <section id="slide" hidden aria-labelledby="slideTitle">
+        <h2 id="slideTitle">A change of case</h2>
+        <p>Keep eight tiles fixed. Slide the gold one. Lengths are in tile sides. The disk stays at the minimum radius.</p>
+        <div class="control">
+          <div class="reading"><label for="altitude">Gold center height</label><output id="altitudeValue" for="altitude" aria-live="off"></output></div>
+          <input type="range" id="altitude" min="690" max="1516" step="1" value="690">
+        </div>
+        <div class="box" role="status" aria-atomic="true">
+          <div class="datum"><span>Strictly inside 0.75</span><strong id="inside"></strong></div>
+          <div class="datum"><span>On or outside 0.75</span><strong id="outside"></strong></div>
+          <div class="datum highlight"><span>Counts in the gaps</span><strong id="word"></strong></div>
+          <div id="change" class="fine"></div>
+        </div>
+        <div class="btns">
+          <button id="justIn">0.749</button>
+          <button id="on">0.750</button>
+          <button id="lift">1.400</button>
+          <button id="down">0.690</button>
+        </div>
+        <p>Look out from the cross and turn one full circle. Count the outer dots you pass between consecutive inner dots. Read the counts in increasing order.</p>
+        <p class="fine">The highest setting here is 1.516 sides. The tile could go a little higher, to about 1.51653. The cutoff of 0.75 is a counting rule. The tile slides freely across it.</p>
+      </section>
+    </div>
+    <footer>The outer circle just encloses the tiles about the marked center. The display rounds the distances after the fit tests. This figure uses floating-point arithmetic. These controls explore two families. The proof rules out a smaller disk for every placement and rotation.</footer>
+  </div>
+</main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const show = (id, text) => { get(id).textContent = text; };
+const ink = '#13333e', red = '#b43b24', teal = '#07574f';
+const pale = '#c9e7df', ice = '#e9f4f1', gold = '#f9d58c';
+const root = get('drawing');
+const unit = 99;  // pixels per tile side in the viewBox
+const toX = x => 230+unit*x;
+const toY = y => 230-unit*y;
+let counting = false;
+function add(tag, props) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(props)) el.setAttribute(k, v);
+  root.appendChild(el);
+  return el;
+}
+function circle(x, y, r, fill, stroke, sw, dash='none') {
+  return add('circle', {cx:toX(x), cy:toY(y), r, fill, stroke, 'stroke-width':sw, 'stroke-dasharray':dash});
+}
+function segment(x, y, u, v, color, sw) {
+  add('line', {x1:toX(x), y1:toY(y), x2:toX(u), y2:toY(v), stroke:color, 'stroke-width':sw});
+}
+function tile(x,y,fill,t=0) {
+  // t is the tangent of half the angle. Rotate all four corners about the center.
+  const c=(1-t*t)/(1+t*t), s=2*t/(1+t*t);
+  const corners=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([i,j])=>[x+(c*i-s*j)/2,y+(s*i+c*j)/2]);
+  return {x,y,c,s,fill,corners,far:Math.max(...corners.map(p=>Math.hypot(...p)))};
+}
+function draw(tiles) {
+  root.replaceChildren();
+  const radius=Math.max(...tiles.map(z=>z.far));
+  circle(0,0,unit*radius,'white',ink,2.4);
+  for(const z of tiles) {
+    const points=z.corners.map(([x,y])=>toX(x)+','+toY(y)).join(' ');
+    add('polygon',{points, fill:z.fill, stroke:'#186459','stroke-width':1.65});
+  }
+  segment(-.055,0,.055,0,ink,2.1);
+  segment(0,-.055,0,.055,ink,2.1);
+  return radius;
+}
+function setControl(id, dest, value) {
+  show(dest,value);
+  get(id).setAttribute('aria-valuetext',value);
+}
+function balanceState(d,loose,l,r) {
+  const rows=[[-16,-16],[0,-16],[16,-16],[-24,0],[-8,0],[8,0],[24,0]];
+  const tiles=rows.map(([x,y],i)=>tile(x/16,(y+d)/16,i<3?ice:pale));
+  const w=loose?9:8;
+  const h=(16+d+(loose?1:0))/16;
+  tiles.push(tile(-w/16,h,gold,loose?l/1900:0),tile(w/16,h,gold,loose?r/1900:0));
+  return tiles;
+}
+function angle(value) {
+  const deg=2*Math.atan(value/1900)*180/Math.PI;
+  return (deg>0?'+':'')+deg.toFixed(2)+'°';
+}
+function balance() {
+  const d=Number(get('height').value), loose=get('loose').checked;
+  const l=Number(get('turnL').value), r=Number(get('turnR').value);
+  const tiles=balanceState(d,loose,l,r);
+  const radius=draw(tiles);
+  if(loose) {
+    for(const x of [-18,0]) {
+      add('rect',{x:toX(x/16),y:toY((d+26)/16),width:unit*18/16,height:unit*18/16,
+                  fill:'none',stroke:'#884d05','stroke-width':1.4,'stroke-dasharray':'5 4'});
+    }
+  }
+  let n=0;
+  for(const z of tiles) {
+    for(const [x,y] of z.corners) {
+      if(Math.abs(Math.hypot(x,y)-radius)<1e-11) {
+        circle(x,y,5.4,red,'white',1.6);
+        n++;
+      }
+    }
+  }
+  const diam=radius*32;
+  setControl('height','heightValue',d.toFixed(2)+' mm');
+  setControl('turnL','leftValue',angle(l));
+  setControl('turnR','rightValue',angle(r));
+  get('turns').hidden=!loose;
+  get('heightNote').hidden=loose;
+  show('dist4',(16*tiles[3].far).toFixed(5)+' mm');
+  show('dist3',(16*tiles[0].far).toFixed(5)+' mm');
+  show('diameter',diam.toFixed(6)+' mm');
+  show('verdict',n===4 ? 'Four corners touch. The circle is as small as it can be.' :
+    d<1 ? 'Move the rows up to bring the bottom corners closer to the center.' :
+          'Move the rows down to bring the corners of the long row closer to the center.');
+  get('verdict').className='fine '+(n===4?'ok':'');
+  const active=n===4?'Both rows touch the rim.':(d<1?'The row of three touches the rim.':'The row of four touches the rim.');
+  show('caption',diam.toFixed(6)+' mm across. '+n+' red dots mark the farthest corners. '+active);
+  show('description','Tile rows of three, four and two from bottom to top. '+active+
+       (loose?' The upper tiles turn in separate dashed boxes.':' All sides are parallel to the axes.')+
+       ' The full diameter is '+diam.toFixed(6)+' mm.');
+}
+function slidingState(w) {
+  const data=[[-1.5,-1/16],[-.5,-.31],[.5,-.31],[1.5,-1/16],[1,15/16],[0,w],[-1,15/16],[-.5,-1.31],[.5,-1.31]];
+  const tiles=data.map(([x,y],i)=>tile(x,y,i===5?gold:ice));
+  const order=tiles.slice().sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x));
+  const indices=[];
+  order.forEach((z,i)=>{
+    z.inner=z.x*z.x+z.y*z.y<.75*.75;
+    if(z.inner) indices.push(i);
+  });
+  const gaps=indices.map((k,i)=>(indices[i+1]??(indices[0]+order.length))-k-1).sort((a,b)=>a-b);
+  return {tiles,gaps};
+}
+function slide() {
+  const w=Number(get('altitude').value)/1000;
+  const {tiles,gaps}=slidingState(w);
+  draw(tiles);
+  circle(0,0,.75*unit,'none',ink,2.2,'6 5');
+  for(const z of tiles) circle(z.x,z.y,z.inner?6.1:4.8,z.inner?red:teal,'white',1.3);
+  const n=gaps.length;
+  const change=w===.75?'On the circle. The center counts as outer.':
+               w<.75?'The gold center counts as inner.':'The gold center counts as outer.';
+  setControl('altitude','altitudeValue',w.toFixed(3)+' sides');
+  show('inside',n+' inner');
+  show('outside',(tiles.length-n)+' outer');
+  show('word',gaps.join(' – '));
+  show('change',change);
+  show('caption','The dashed circle has radius 0.75. Red dots are inner, green dots are outer.');
+  show('description',n+' inner centers. The outer counts between them are '+gaps.join(', ')+'. '+change);
+}
+function update() { if(counting) slide(); else balance(); }
+function choose(flag) {
+  counting=flag;
+  get('match').setAttribute('aria-pressed',String(!flag));
+  get('count').setAttribute('aria-pressed',String(flag));
+  get('balance').hidden=flag;
+  get('slide').hidden=!flag;
+  update();
+}
+function press(id,act) { get(id).addEventListener('click',act); }
+press('count',()=>choose(true));
+press('match',()=>choose(false));
+press('best',()=>{get('height').value='1';balance();});
+press('reset',()=>{
+  get('height').value='0';
+  get('loose').checked=false;
+  get('turnL').value='100';
+  get('turnR').value='-100';
+  balance();
+});
+for (const [id,value] of [['justIn',749],['on',750],['lift',1400],['down',690]]) {
+  press(id,()=>{get('altitude').value=String(value);slide();});
+}
+for(const id of ['height','loose','turnL','turnR','altitude']) get(id).addEventListener('input',update);
+choose(location.hash==='#count');
+get('app').hidden=false;
+</script>
+</body>
+</html>

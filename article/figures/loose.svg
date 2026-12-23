@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">Room to turn</title>
+<desc id="desc">Two 16 mm squares are centered in adjacent 18 mm square boxes. Their axes turn in opposite directions by about 6.03 degrees.</desc>
+<rect width="720" height="452" rx="12" fill="#faf8f1"/>
+<circle cx="360" cy="560" r="531.86464" fill="#ffffff" stroke="#13333e" stroke-width="3" data-disk="unit"/>
+<polygon points="232,672 -24,672 -24,928 232,928" fill="#c9e7df" stroke="#186459" stroke-width="1.65" data-tile="0"/>
+<polygon points="488,672 232,672 232,928 488,928" fill="#c9e7df" stroke="#186459" stroke-width="1.65" data-tile="1"/>
+<polygon points="744,672 488,672 488,928 744,928" fill="#c9e7df" stroke="#186459" stroke-width="1.65" data-tile="2"/>
+<polygon points="104,416 -152,416 -152,672 104,672" fill="#c9e7df" stroke="#186459" stroke-width="1.65" data-tile="3"/>
+<polygon points="360,416 104,416 104,672 360,672" fill="#c9e7df" stroke="#186459" stroke-width="1.65" data-tile="4"/>
+<polygon points="616,416 360,416 360,672 616,672" fill="#c9e7df" stroke="#186459" stroke-width="1.65" data-tile="5"/>
+<polygon points="872,416 616,416 616,672 872,672" fill="#c9e7df" stroke="#186459" stroke-width="1.65" data-tile="6"/>
+<polygon points="329.85635,131.27072 75.27072,158.14365 102.14365,412.72928 356.72928,385.85635" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="7"/>
+<polygon points="644.72928,158.14365 390.14365,131.27072 363.27072,385.85635 617.85635,412.72928" fill="#f9d58c" stroke="#186459" stroke-width="1.65" data-tile="8"/>
+<polygon points="72,416 360,416 360,128 72,128" fill="none" stroke="#884d05" stroke-width="1.7" stroke-dasharray="8 6"/>
+<line x1="207" y1="272" x2="225" y2="272" stroke="#884d05" stroke-width="3"/>
+<line x1="216" y1="263" x2="216" y2="281" stroke="#884d05" stroke-width="3"/>
+<polygon points="360,416 648,416 648,128 360,128" fill="none" stroke="#884d05" stroke-width="1.7" stroke-dasharray="8 6"/>
+<line x1="495" y1="272" x2="513" y2="272" stroke="#884d05" stroke-width="3"/>
+<line x1="504" y1="263" x2="504" y2="281" stroke="#884d05" stroke-width="3"/>
+<line x1="78" y1="108" x2="354" y2="108" stroke="#884d05" stroke-width="2.5"/>
+<polygon points="360,108 348,102 348,114" fill="#884d05" stroke="none" stroke-width="2"/>
+<polygon points="72,108 84,102 84,114" fill="#884d05" stroke="none" stroke-width="2"/>
+<line x1="366" y1="108" x2="642" y2="108" stroke="#884d05" stroke-width="2.5"/>
+<polygon points="648,108 636,102 636,114" fill="#884d05" stroke="none" stroke-width="2"/>
+<polygon points="360,108 372,102 372,114" fill="#884d05" stroke="none" stroke-width="2"/>
+<line x1="72" y1="98" x2="72" y2="122" stroke="#884d05" stroke-width="2"/>
+<line x1="360" y1="98" x2="360" y2="122" stroke="#884d05" stroke-width="2"/>
+<line x1="648" y1="98" x2="648" y2="122" stroke="#884d05" stroke-width="2"/>
+<text x="216" y="90" text-anchor="middle" font-size="23" font-weight="600" fill="#884d05" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">18 mm</text>
+<text x="504" y="90" text-anchor="middle" font-size="23" font-weight="600" fill="#884d05" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">18 mm</text>
+</svg>

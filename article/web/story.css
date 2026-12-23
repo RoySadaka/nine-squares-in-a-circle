@@ -1,0 +1,177 @@
+/* The feature reads as a normal illustrated article without JavaScript. */
+.spread { align-items: start; padding-bottom: 0; border: none }
+.author-note { margin-top: .35rem; color: var(--slate); font: 1.04rem/1.35 var(--serif); text-wrap: balance }
+.dial { grid-column: 2; grid-row: 1 / 3; position: sticky; top: calc(var(--mast) + 1rem); align-self: start }
+.dial > svg { width: 100%; max-height: calc(100svh - var(--mast) - 6rem); margin: auto; overflow: visible }
+.dial button, .hands button {
+  min-height: 44px; font: 600 .91rem/1.3 var(--sans); color: var(--teal);
+  display: flex; align-items: center; gap: .52em; padding-inline: .6em;
+}
+.dial button { margin: .35rem auto 0 }
+.dial button span { font-size: 1.6em; transition: transform .35s }
+.dial button:hover span { transform: rotate(100deg) }
+.dial button:hover, .hands button:hover { color: var(--red) }
+.dial .tile { transform-origin: center; transform-box: fill-box }
+.dial .gold { cursor: pointer }
+.dial .gold:hover polygon:first-child { fill: #ffcf72 }
+.dial .gold polygon { pointer-events: visiblePainted }
+.story .flow.lead { grid-column: 1; align-self: start; padding-top: clamp(3rem,9vh,7rem) }
+.story .flow.lead p { margin-inline: 0; width: 91%; max-width: 28em }
+.story .flow.lead p:last-child { margin: 1.4em 0 .4em; font-style: italic; color: var(--teal); font-size: 1.15em; line-height: 1.3 }
+.story main > .flow { padding-top: .25rem }
+.story .chapter-body { display: flow-root }
+.story .chapter { letter-spacing: .19em }
+.fun { white-space: nowrap; font-weight: bold; color: var(--ink) }
+.fun:enabled { background: linear-gradient(transparent 62%,#ffda87 62% 93%,transparent 93%) }
+.fun:enabled::after { content:'✦'; margin-left: .22em; color: var(--red); font-size: .85em }
+.fun:enabled:hover { color: var(--red) }
+.fun:disabled { cursor: text }
+.fleet {
+  position: fixed; z-index: 8; pointer-events: none; aspect-ratio: 1; border-radius: 50%;
+  background: var(--paper); outline: 2px solid var(--ink);
+  box-shadow: 0 0 0 6px var(--paper), 0 10px 45px #08282e44;
+}
+.fleet i {
+  position: absolute; display: block; width: 24.066%; aspect-ratio: 1; left: 37.967%; top: 37.967%;
+  border: 1.5px solid var(--ink); box-sizing: border-box;
+}
+.fleet i::after {
+  content:''; position: absolute; inset: 100% -17% auto; height: 15%;
+  border-radius: 0 0 6px 6px; background: var(--ink);
+  animation: tuck .2s 1.05s forwards;
+}
+@keyframes tuck { to { transform: scaleY(0); opacity: 0 } }
+.story .chapter-body:last-child h2 { margin-top: 1.1em }
+.story .chapter-body:last-child .chapter { display: none }
+@media (max-width: 49rem) {
+  .dial { position: relative; top: auto; margin: 1.3rem -.5rem 0 }
+  .dial > svg { max-height: 49svh }
+  .story .flow.lead { padding-top: 2.4rem }
+  .story .flow.lead p { width: 100% }
+}
+@media (max-height: 32rem) {
+  .dial { position: relative; top: 0 }
+  .dial > svg { max-height: none }
+}
+
+.story [aria-labelledby="what-if-we-missed-one"] {
+  background: #0a2d33; color: #fffaf0; margin-block: 3em;
+  padding-block: clamp(2rem,5vw,4rem) 1.6em;
+}
+.story #what-if-we-missed-one { margin-top: 0; color: inherit }
+#what-if-we-missed-one .chapter, .story #what-if-we-missed-one + div strong { color: #ffce74 }
+#what-if-we-missed-one + div a { color: #a7e4d7 }
+#what-if-we-missed-one + div a:hover { color: white }
+.story .part-body .trials {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4%;
+  text-align: center; margin-block: 1.4em 1.8em; max-width: 39rem;
+}
+.trials svg { display: block; width: 100%; margin: 0 auto .45em }
+.trials span { display: block; color: #ffce74; font-size: clamp(1rem,3.9vw,1.6rem) }
+.trials a { font: 600 clamp(.82rem,2vw,1rem) var(--sans); display: inline-block; padding-block: .7em }
+
+.story .flow .hands { max-width: 58rem; grid-template-columns: 1.75fr 1fr }
+.clock svg { width: 100%; height: auto }
+.hands .degrees { display: block; font: clamp(3.7rem,7.3vw,6.3rem)/1 var(--display); letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: var(--red); margin-bottom: .25em }
+.hands button { border: 1px solid; border-radius: .2rem; margin: 1rem 0 .65rem; padding-inline: 1rem }
+.hands button:hover { background: #e7ede5 }
+.hands a { font-size: .85rem }
+@media (max-width: 56rem) {
+  .story .flow .hands { max-width: 33rem }
+  .hands figcaption { text-align: center }
+  .hands button { margin-inline: auto }
+}
+#friedman-got-it-exactly-right + .part-body {
+  width: var(--room); max-width: var(--measure); margin: 2rem auto;
+  display: flex; align-items: center; gap: 6%;
+}
+.story .part-body .closing-circle { width: 36%; flex: none }
+.closing-circle polygon:nth-last-child(-n+2) { transform-origin: center; transform-box: fill-box }
+.closing-circle polygon:nth-last-child(2) { transform: rotate(var(--tilt,0deg)) }
+.closing-circle polygon:last-child { transform: rotate(calc(-1 * var(--tilt,0deg))) }
+.story .part-body .closing-circle + p {
+  font: italic clamp(2rem,3.8vw,2.8rem)/1.1 var(--display); letter-spacing: -.035em;
+  text-wrap: balance; margin: 0;
+}
+.closing-circle + p strong { color: var(--teal); font-weight: normal }
+@media (max-width: 40rem) {
+  #friedman-got-it-exactly-right + .part-body { flex-direction: column; gap: 1.4rem; text-align: center }
+  .story .part-body .closing-circle { width: min(58%,13rem) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .in-view .trials svg { animation: arrive .6s backwards }
+  .in-view .trials div + div svg { animation-delay: .15s }
+  @keyframes fit { from { translate: 0 -24px; opacity: 0; scale: .78; rotate: -12deg } }
+  @keyframes rule { from { transform: scaleX(0) } }
+  @keyframes arrive { from { opacity: 0; transform: translateY(14px) } }
+  .dial .tile { animation: fit .74s cubic-bezier(.18,.76,.15,1) calc(var(--i)*65ms) backwards }
+  .intro h1 > * { animation: arrive .7s both }
+  .intro h1 span:nth-child(2) { animation-delay: .08s }
+  .intro h1 em { animation-delay: .16s }
+  .in-view .chapter::after { transform-origin: left; animation: rule .8s ease-out }
+  .in-view .chapter { animation: arrive .55s }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dial button span { transition: none }
+  .dial { position: static }
+  .dial .gold { transition: none !important }
+}
+/* The tray has a fixed physical edge. The circle can extend beyond it. */
+.tile-layout {
+  display: grid; grid-template-columns: minmax(0,1.55fr) minmax(18rem,1fr);
+  gap: clamp(1rem,3vw,3.3rem); align-items: center; padding: 0 0 1.55rem;
+}
+#tile-tray {
+  width: 100%; max-width: 64vh; max-width: 64svh; margin: 0 auto;
+  aspect-ratio: 1; color: var(--teal); user-select: none; -webkit-user-select: none;
+}
+#tile-tray [data-piece], #tile-turn { touch-action: none }
+#tile-tray [data-piece] { cursor: grab; color: var(--teal) }
+#tile-tray [data-piece] rect { fill: #c3e3d9; stroke: currentColor; stroke-width: .27 }
+#tile-tray [data-piece]:is([data-piece="0"],[data-piece="1"],[data-piece="2"]) rect { fill: #e0efea }
+#tile-tray [data-piece]:is([data-piece="7"],[data-piece="8"]) rect { fill: #f9d58c }
+#tile-tray [data-piece] text { pointer-events: none; fill: var(--ink); font: 500 4px var(--serif) }
+#tile-tray [data-piece].chosen rect { stroke: var(--ink); stroke-width: .66 }
+#tile-tray [data-piece].chosen text { font-weight: bold }
+#tile-tray [data-piece].collision rect { fill: #f2a995; fill-opacity: .78; stroke: var(--red) }
+#tile-turn { cursor: crosshair }
+#tile-tray.held, #tile-tray.held * { cursor: grabbing }
+.tile-board.invalid :is(#tile-rim, #tile-size, #tile-fit) { color: var(--red) }
+.tile-result { padding-bottom: 1.15rem; border-bottom: 1px solid var(--line) }
+.tile-result .label { color: var(--slate) }
+.tile-result div { font: 1.35rem var(--serif); color: var(--slate); margin: .12em 0 }
+.tile-result #tile-size { font: normal clamp(2.6rem,4.7vw,3.9rem)/1.1 var(--display); letter-spacing: -.04em }
+#tile-fit { font-size: .96rem; color: var(--teal); font-weight: 600 }
+.tile-board .reading { margin-top: 1.3rem }
+.tile-board .btns { margin-bottom: 1.15rem }
+.tile-board button { padding-inline: .8em }
+.tile-board #tile-help { max-width: 37ch; margin-bottom: 0 }
+@media (hover:hover) {
+  #tile-tray [data-piece]:hover rect { stroke-width: .58; stroke: var(--ink) }
+  #tile-turn:hover circle:nth-child(2) { fill: var(--teal) }
+}
+@media (pointer:coarse) { #tile-help span { display: none } }
+@media (max-width: 48rem) {
+  .tile-layout { display: flex; flex-direction: column; gap: .8rem; max-width: 27rem; margin: auto }
+  #tile-tray { max-width: 51svh }
+  .tile-tools { width: 100% }
+  .tile-result { padding-bottom: .65rem }
+  .tile-result div { display: inline-block; margin: 0; font-size: 1rem }
+  .tile-result .label { margin-right: .6rem; font-size: .66rem }
+  .tile-result #tile-size { font-size: 2.1rem }
+  #tile-fit { display: block; font-size: .88rem }
+  .tile-board .reading { margin-top: .65rem }
+  .tile-board .btns { margin: .3rem 0 .75rem }
+  .tile-board button { flex: auto; padding-inline: .35em }
+}
+@media print {
+  .dial { position: static }
+  .dial button, .hands button, .trials a { display: none !important }
+  .story [aria-labelledby="what-if-we-missed-one"] { background: white; color: inherit; padding: 0 }
+  .story #what-if-we-missed-one + div :is(span, a, strong) { color: var(--ink) }
+  .story .spread { display: grid !important }
+  .story .spread .flow.lead { grid-column: 1 / -1; padding-top: 1rem }
+  .story .flow.lead p { width: 100%; max-width: none }
+  .dial { grid-row: 1 }
+  .hands .clock { width: 60% }
+}

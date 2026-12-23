@@ -1,0 +1,157 @@
+WEBVTT
+
+00:04.358 --> 00:08.241
+Can you fit nine identical
+squares inside a smaller circle?
+
+00:08.558 --> 00:13.085
+Each square is one unit wide.
+They can touch, but they can't overlap.
+
+00:13.354 --> 00:16.681
+Try three on top,
+four across the middle, and two below.
+
+00:16.998 --> 00:21.945
+Look at the two gold corners.
+They're farthest from the center, so they set the radius.
+
+00:22.185 --> 00:25.986
+The green corners in the middle row
+still have a little room to spare.
+
+00:26.284 --> 00:33.685
+Now slide all nine squares down together. The gold corners
+move closer to the center. The green ones move farther away.
+
+00:34.051 --> 00:39.348
+After just one sixteenth of a unit,
+the distances match. All four corners touch.
+
+00:39.742 --> 00:43.757
+Go any farther, and the green corners
+force the circle to grow again.
+
+00:44.036 --> 00:51.226
+So we stop right here. That tiny shift cuts the radius from
+about two point one two one, to two point oh seven eight.
+
+00:51.687 --> 00:55.016
+This right triangle gives us the exact radius.
+
+00:55.573 --> 00:59.811
+We know it works. But what if we turn
+some squares, or move them around?
+
+01:00.273 --> 01:04.929
+To prove this is the best possible fit,
+we have to rule out every smaller one.
+
+01:05.246 --> 01:09.546
+Here's how T-Mind turns that endless
+search into just five cases.
+
+01:10.151 --> 01:12.454
+Put a dot at the center of each square.
+
+01:12.772 --> 01:16.574
+Draw a second circle,
+with a radius of three quarters of a unit.
+
+01:16.795 --> 01:22.313
+Color every center inside it gold. All the others,
+including any on the line, are blue.
+
+01:22.727 --> 01:28.531
+For any packing that beats our example,
+the geometry forces exactly two or three gold dots.
+
+01:28.944 --> 01:32.862
+With two gold dots, first ask how
+close they both are to the middle.
+
+01:33.275 --> 01:38.081
+If both are within zero point five five units,
+we call that the central pair.
+
+01:38.542 --> 01:43.690
+That's exactly what we see here.
+Each gold dot is just over half a unit from the middle.
+
+01:44.055 --> 01:50.542
+Lean has checked a proof that no packing in this
+family fits a smaller circle. A tie is still possible.
+
+01:51.340 --> 01:56.723
+For the other four families, imagine sweeping a
+ray around the circle like the hand of a clock.
+
+01:57.040 --> 02:00.591
+These are counting diagrams now, not proposed packings.
+
+02:00.956 --> 02:05.697
+Start on a gold dot. Count the blue
+dots until you reach the next gold one.
+
+02:06.158 --> 02:07.592
+One. Two.
+
+02:08.101 --> 02:11.395
+Start again. How many are left on the way back?
+
+02:11.712 --> 02:13.734
+One, two, three, four, five.
+
+02:14.243 --> 02:19.905
+That's the two, five family. Together,
+the two groups account for all seven blue dots.
+
+02:20.367 --> 02:25.644
+Move the dividing gold dot past one blue dot.
+Now the split is three and four.
+
+02:26.105 --> 02:32.487
+Start at the other gold dot, and you get four and three.
+Same family. Just a different starting point.
+
+02:33.045 --> 02:37.187
+With three gold dots,
+there are six blue dots left, in three groups.
+
+02:37.504 --> 02:39.221
+Try counting this one.
+
+02:39.682 --> 02:43.908
+One here. Two in the next group. And three in the last.
+
+02:44.321 --> 02:49.373
+That's one, two, three. Lean has ruled out
+a smaller packing in this family, too.
+
+02:49.834 --> 02:53.819
+Now spread the groups evenly.
+Two here, two here, and two here.
+
+02:54.328 --> 03:00.732
+The counts are equal. The angles don't have to be.
+That's why this is a family, not a single picture.
+
+03:01.290 --> 03:05.499
+Why only these five?
+Other counts are possible on a diagram.
+
+03:05.816 --> 03:11.835
+But the squares have corners. Earlier steps in the
+proof rule out the other patterns for a smaller circle.
+
+03:12.297 --> 03:16.417
+Any smaller packing would have to
+fall into one of these five families.
+
+03:16.782 --> 03:20.760
+With all five cases ruled out,
+there's no way to shrink the circle.
+
+03:21.318 --> 03:28.573
+Three on top. Four in the middle. Two below.
+Nine squares, packed as tightly as mathematics allows.

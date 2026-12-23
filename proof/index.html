@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf8f1">
+<title>The Lean proof for nine squares · Nine squares</title>
+<meta name="description" content="Explore the geometry and the Lean proof of the smallest circle that holds nine unit squares.">
+<meta name="author" content="Roy Sadaka + Astra">
+<meta property="og:title" content="The Lean proof for nine squares · Nine squares">
+<meta property="og:description" content="Explore the geometry and the Lean proof of the smallest circle that holds nine unit squares.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../article/web/math.css">
+<link rel="stylesheet" href="../article/web/edition.css">
+
+
+<script defer src="../article/web/reading.js"></script>
+</head>
+<body id="top" class="companion">
+<a class="skip" href="#main">Skip to article</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="../index.html" aria-label="T-Mind: Nine squares home"><span class="tm-orbits" aria-hidden="true">
+      <svg class="tm-plate" viewBox="0 0 160 140" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width=".65"><circle cx="80" cy="70" r="54"/><path stroke-dasharray="2 4" d="M0 70h160M80 0v140"/>
+        </g>
+        <g transform="translate(80 70)" stroke-width="1.25">
+          <ellipse class="tm-plate-pink" rx="11" ry="42"/>
+          <ellipse class="tm-plate-blue" rx="42" ry="11"/>
+          <g stroke="currentColor">
+            <ellipse rx="12" ry="47" transform="rotate(45)"/>
+            <ellipse rx="12" ry="47" transform="rotate(-45)"/>
+          </g>
+          <path d="m0-7 7 7-7 7-7-7Z" fill="var(--app-bg)" stroke="currentColor"/>
+        </g>
+        <g fill="var(--app-amber)"><circle cx="26" cy="70" r="3"/><circle cx="134" cy="70" r="3"/></g>
+        <circle cx="80" cy="16" r="3.5" fill="#60b6ff"/></svg></span>T-Mind</a>
+    <nav class="primary" aria-label="Main">
+      <a href="../index.html">The story</a><a href="../article/web/geometry.html">How it works</a><a href="../article/web/playground.html">Playground</a><a href="index.html" aria-current="page">Lean proof</a>
+    </nav>
+    <details class="contents">
+      <summary>Contents <span aria-hidden="true"></span></summary>
+      <nav aria-label="Contents">
+        <div><div class="label">The story</div>
+          <a href="../index.html#main">Nine squares in a circle</a>
+          <ol><li><a href="../index.html#it-started-in-fun-mode">It started in FUN mode</a></li><li><a href="../index.html#try-turning-them">Try turning them</a></li><li><a href="../index.html#what-if-we-missed-one">What if we missed one?</a></li><li><a href="../index.html#the-clock-that-points-the-wrong-way">The clock that points the wrong way</a></li><li><a href="../index.html#what-i-had-to-check">What I had to check</a></li><li><a href="../index.html#friedman-got-it-exactly-right">Friedman got it exactly right</a></li><li><a href="../index.html#a-closer-look">A closer look</a></li></ol>
+        </div>
+        <div><div class="label">Further reading</div>
+          <a href="../article/web/geometry.html">How the proof works</a><a href="../article/web/playground.html">Math playground</a>
+          <ol type="A"><li><a href="../article/web/rays.html">Counting rays</a></li><li><a href="../article/web/close.html">The close pair</a></li><li><a href="../article/web/windows.html">Three inner centers</a></li><li><a href="../article/web/sectors.html">Two inner centers</a></li><li><a href="../article/web/endings.html">The case ledger</a></li></ol>
+          <a href="index.html" aria-current="page">Verification guide</a><a href="../article/web/figures.html">Figure notes</a>
+        </div>
+      </nav>
+    </details>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main" tabindex="-1">
+<header class="subhead">
+    <div><div class="label eyebrow">Verification guide</div>
+    <h1 id="the-lean-proof-for-nine-squares">The Lean proof for nine squares</h1></div>
+    <svg viewBox="-96 -96 192 192" aria-hidden="true" stroke-width="1.3" fill="none">
+      <circle r="84" stroke="currentColor"/><rect x="-59" y="-59" width="118" height="118" transform="rotate(0)" stroke="currentColor" fill="#ffda90" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(10)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(20)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(30)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(40)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(50)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(60)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(70)" stroke="currentColor" fill="none" /><rect x="-59" y="-59" width="118" height="118" transform="rotate(80)" stroke="#bc4126" fill="none" />
+    </svg>
+    <nav class="crosslinks" aria-label="Related reading"><a href="../index.html">The story</a> · <a href="../article/web/playground.html">Playground</a> · <a href="../article/web/geometry.html#technical-appendices">Appendices</a></nav>
+  </header><div class="reading"><aside class="contents-local">
+    <details open>
+      <summary class="label">On this page</summary>
+      <nav aria-label="Sections"><a href="#read-the-statement-first-or-not">Read the statement first (or not)</a><a href="#a-short-tour-of-the-records">A short tour of the records</a><a href="#inspect-without-running-lean">Inspect without running Lean</a><a href="#replay-the-certified-expressions">Replay the certified expressions</a></nav>
+      <button class="toggle-all" hidden>Collapse all sections</button>
+    </details>
+  </aside><div class="flow">
+<p>Nine unit squares fit in a circle of radius <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>1105</mn></msqrt><mi mathvariant="normal">/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\sqrt{1105}/16</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">1105</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord">/16</span></span></span></span>. <strong>No smaller circle can hold them</strong>, even if each square turns independently. The theorem proves both parts. It does not say that there is only one best arrangement.</p>
+<p>You can <a href="#read-the-statement-first-or-not">read the theorem</a> here or <a href="#a-short-tour-of-the-records">follow the lemmas</a> without downloading anything. To check every proof in Lean, go to <a href="#replay-the-certified-expressions">replay instructions</a>. Only that step needs the 1.62 GB archive.</p>
+<section class="part" aria-labelledby="read-the-statement-first-or-not">
+<h2 id="read-the-statement-first-or-not">Read the statement first (or not)</h2><div class="part-body">
+<p>Here is the exact declaration from the end of <a href="Proof.lean">Proof.lean</a>, without the imports. The last line uses <a href="dependencies/tmind_lemma_draft_d5311cb58d3a40da87342aff2576cd9f.json">the final lemma</a>. Its proof depends on the other results in the package.</p>
+<pre><code class="language-lean">theorem tmind_verified_target :
+    let inside := fun (X Y a b : Fin 9 → ℝ) (i : Fin 9) (p q : ℝ) =&gt;
+      |(p-X i)*a i+(q-Y i)*b i| &lt; 1/2 ∧ |(q-Y i)*a i-(p-X i)*b i| &lt; 1/2
+    let closed := fun (X Y a b : Fin 9 → ℝ) (i : Fin 9) (p q : ℝ) =&gt;
+      |(p-X i)*a i+(q-Y i)*b i| ≤ 1/2 ∧ |(q-Y i)*a i-(p-X i)*b i| ≤ 1/2
+    let separated := fun (X Y a b : Fin 9 → ℝ) =&gt;
+      ∀ i j, i ≠ j → ¬ ∃ p q, inside X Y a b i p q ∧ inside X Y a b j p q
+    let feasible : Set ℝ := {R | 0 ≤ R ∧ ∃ (u v : ℝ) (X Y a b : Fin 9 → ℝ),
+      (∀ i, a i^2+b i^2=1) ∧ separated X Y a b ∧
+      ∀ i p q, closed X Y a b i p q → (p-u)^2+(q-v)^2 ≤ R^2}
+    IsLeast feasible (Real.sqrt 1105/16) := by
+  exact tmind_lemma_draft_d5311cb58d3a40da87342aff2576cd9f
+</code></pre>
+<p>Compare the statement with <a href="manifest.json">the manifest</a>. The four local definitions are part of the theorem.</p>
+<ul>
+<li><code>Fin 9</code> gives exactly nine indices. <code>X Y a b : Fin 9 → ℝ</code> gives four real numbers per index. For square <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span>, use center <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X_i,Y_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> and axes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mo>−</mo><msub><mi>b</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a_i,b_i),(-b_i,a_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>. The condition <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>b</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_i^2+b_i^2=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0728em;vertical-align:-0.2587em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4413em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2587em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0728em;vertical-align:-0.2587em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4413em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2587em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> makes them orthonormal. Every orientation is available independently.</li>
+<li><code>inside</code> takes the absolute values of the projections of a point minus the center on these axes. Both must be strictly less than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/2</span></span></span></span>. In <code>closed</code> each is at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/2</span></span></span></span>. Thus the side length is one, including for a tilted square.</li>
+<li><code>separated</code> forbids a common point of two <strong>interiors</strong> for every pair of distinct indices. A shared edge is allowed. There is no assumption of a lattice, a symmetry, a pattern of contacts or a packing that is rigid under small motions.</li>
+<li><code>feasible</code> requires <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R\ge0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> and allows a common disk center <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u,v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span></span></span></span> anywhere. Every point of every closed square must satisfy <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mi>u</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>q</mi><mo>−</mo><mi>v</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>≤</mo><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(p-u)^2+(q-v)^2\le R^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">u</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>. The sign condition matters because the radius is squared.</li>
+<li><code>IsLeast</code> gives membership of the specified number in that set <strong>and</strong> a lower bound on every member. It includes attainment. It does not assert uniqueness of the arrangement.</li>
+</ul>
+</div></section>
+<section class="part" aria-labelledby="a-short-tour-of-the-records">
+<h2 id="a-short-tour-of-the-records">A short tour of the records</h2><div class="part-body">
+<p>The theorem uses <a href="dependencies/tmind_lemma_draft_d5311cb58d3a40da87342aff2576cd9f.json">one final lemma</a> with the same statement. Its proof is short because almost everything has already been proved. Start with the following records to read forward from the geometry.</p>
+<div class="tabular"><table>
+<thead>
+<tr>
+<th scope="col">What to inspect</th>
+<th scope="col">Premises and connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="dependencies/tmind_lemma_draft_f2968b5cc7e54c54bfc43841dbd95191.json">Witness</a></td>
+<td>No hypotheses. The proof gives two integer coordinate arrays, divides by 16 and uses the horizontal unit axis at all nine indices. It checks the corner and pair inequalities.</td>
+</tr>
+<tr>
+<td><a href="dependencies/tmind_lemma_draft_867db4e7aafe4567947c98d07185d62f.json">Radius conversion</a></td>
+<td>Assumes the origin-centered <strong>lower</strong> inequality for every real squared bound and all axes, corners and separated interiors. It obtains the upper bound from the witness. In square coordinates the squared distance of any point is bounded by choosing a farther endpoint on each axis. Conversely it translates an arbitrary feasible disk to the origin and tests the corners. Nonnegativity permits taking square roots.</td>
+</tr>
+<tr>
+<td><a href="dependencies/tmind_lemma_draft_82064eedfb80402da4080832d3e809da.json">Five cases</a></td>
+<td>Assumes unit axes, a common squared bound <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> on corners and separation. To conclude <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>≥</mo><mn>1105</mn><mi mathvariant="normal">/</mi><mn>256</mn></mrow><annotation encoding="application/x-tex">Q\ge1105/256</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1105/256</span></span></span></span> it asks for five contradictions under <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>&lt;</mo><mn>1105</mn><mi mathvariant="normal">/</mi><mn>256</mn></mrow><annotation encoding="application/x-tex">Q&lt;1105/256</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1105/256</span></span></span></span>. <a href="../article/web/rays.html">Part A</a> gives the ordering, radial and angular hypotheses.</td>
+</tr>
+<tr>
+<td><a href="dependencies/tmind_lemma_draft_f726ec2e463143c69d8464072c2776a6.json">Four cases</a></td>
+<td>Supplies the close-pair contradiction from <a href="dependencies/tmind_lemma_draft_ef67872a84604c9e8688c81a264c3cac.json">the strip reduction</a> and <a href="dependencies/tmind_lemma_draft_76b249809f0146e381d62cbf85fe9eaa.json">one</a> or <a href="dependencies/tmind_lemma_draft_fdf59ec5a2a74117adecf9692eff8359.json">two</a> strip squares, as in <a href="../article/web/close.html">Part B</a>. Four conditional branches remain.</td>
+</tr>
+<tr>
+<td><a href="dependencies/tmind_lemma_draft_901011be85ac4961a868494fb3546e77.json">The main assembly</a></td>
+<td>Applies the radius conversion. It handles 1–2–3, uses <a href="dependencies/tmind_lemma_draft_ec1852498af8444692c88674166c2d05.json">the normalized two-inner premise</a> for both 2–5 and 3–4, and asks for <a href="dependencies/tmind_lemma_draft_aa0dc8e695e240699497bdbbf16f3060.json">the balanced premise</a> for 2–2–2. These are still obligations.</td>
+</tr>
+<tr>
+<td><a href="dependencies/tmind_lemma_draft_807b450f045c4b8387e7a308c6c65425.json">Only sectors remain</a></td>
+<td>The intervening records supply the angular tests, including the common frame for 2–2–2 in <a href="../article/web/windows.html">Part C</a>. The remaining input concerns the sector cases of <a href="../article/web/sectors.html">Part D</a>.</td>
+</tr>
+<tr>
+<td><a href="dependencies/tmind_lemma_draft_a2791ef2b6de47b7a280a76edf309980.json">Five inputs</a> to <a href="dependencies/tmind_lemma_draft_6276ce02c9f0489ea19185dcef3e5812.json">three</a></td>
+<td><a href="dependencies/tmind_lemma_draft_c714bbfaef424b589654323ef3b211ee.json">The sector certificates</a> and <a href="dependencies/tmind_lemma_draft_c7df50f5d4bd4be29d51bf6a9d3d4072.json">seven-role tests</a> give two word families and three geometric cases. <a href="dependencies/tmind_lemma_draft_85f3aa6d72334493bd4497847422f17c.json">The negative family</a> and <a href="dependencies/tmind_lemma_draft_318a68ef0dea494c9469135b0f696c0d.json">the reflected case</a> are discharged along the way.</td>
+</tr>
+<tr>
+<td><a href="dependencies/tmind_lemma_draft_7b0a0a3dcc2c464f90aaeaef1053e16c.json">Two wall checks and one family</a></td>
+<td>Uses the other two geometric cases with child-wall premises. <a href="dependencies/tmind_lemma_draft_b1ef772c6d00416f8430738eab14b943.json">The next step</a> supplies the wall checks and asks only for word certificates with nonnegative second height.</td>
+</tr>
+<tr>
+<td><a href="dependencies/tmind_lemma_draft_fd10b30aee0d405a8cde991349057597.json">Last input</a></td>
+<td>The remaining batch indices run from 31 to 36 inclusive. <a href="../article/web/endings.html">Part E</a> explains how <a href="dependencies/tmind_lemma_file_4427.json">the six checks</a> complete the proof.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A record is JSON. <code>statement</code> contains the binders and the type. <code>tactics</code> records the original proof steps. In 31 of the 1,907 records there is also a <code>reviewed_tactics</code> field. Use that field where present when following the proof steps. The package supplies a separate certificate for replay. A lemma name containing <code>draft</code> is just a name in this dependency set.</p>
+<p>Several statements use functions that extract a proposition from the type of another result. For example, given <code>h : A → B</code>, the expression <code>(fun {P Q : Prop} (_ : P → Q) =&gt; P) h</code> denotes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>. This lets a later lemma specify an exact earlier premise without printing a large table again. Read the proof steps to see which premises are supplied. A record saying that a successful test implies a geometric conclusion does not itself tell you the test succeeded.</p>
+</div></section>
+<section class="part" aria-labelledby="inspect-without-running-lean">
+<h2 id="inspect-without-running-lean">Inspect without running Lean</h2><div class="part-body">
+<p>The optional <a href="../article/reader.py">reader</a> uses only the standard library of Python 3.8 or later. From the repository root, which contains <code>article/</code> and <code>proof/</code>, try</p>
+<pre><code class="language-sh">python3 article/reader.py show last --proof
+python3 article/reader.py show 578
+python3 article/reader.py trace 578
+python3 article/reader.py check
+</code></pre>
+<p>The first command prints the final lemma. Its proof applies a result with one premise, passing it 4427 applied to six individual batch checks. To see which six, look at the last line and try <code>python3 article/reader.py show 4427</code>. In the file names the long suffixes identify particular declarations. A reference number here, such as 4427, stands for <code>tmind_lemma_file_4427</code>.</p>
+<p>The second command prints the summation in <a href="../article/web/windows.html">Part C</a>. The third follows one path of names found in statements and recorded proof steps. It is a text search and can follow references in comments or types. You may also supply a full lemma name or a unique prefix of a draft's hash.</p>
+<p>The last command compares the extracted records with the manifest, including the recorded certificate digests, and checks the imports and final statement. To compare the full archive as well, use</p>
+<pre><code class="language-sh">python3 article/reader.py check --archive /path/to/proof.zip
+</code></pre>
+<p>This reads the archive without extracting it. It checks 5,725 file hashes, compares four shared files with the local copy, checks the hashes of the original question and instructions, and compares 1,908 replay signatures and names with the records and final statement. These comparisons check consistency. They do not establish authenticity or replace kernel checking.</p>
+</div></section>
+<section class="part" aria-labelledby="replay-the-certified-expressions">
+<h2 id="replay-the-certified-expressions">Replay the certified expressions</h2><div class="part-body">
+<p>Download <strong>nine-squares-in-a-circle-proof.zip</strong> from the project release. Use the proof archive, not the repository source ZIP. Save <a href="SHA256SUMS">SHA256SUMS</a> beside it. The download is 1.62 GB. The extracted files take 4.58 GB before you install Lean, Mathlib and the build cache.</p>
+<p>Use a clean, isolated directory with Git, unzip and Lean's elan toolchain manager. Run:</p>
+<pre><code class="language-sh">shasum -a 256 -c SHA256SUMS
+unzip nine-squares-in-a-circle-proof.zip -d verified-package
+</code></pre>
+<p>Stop if the checksum does not match. Inside the archive, <code>Challenge.md</code> preserves the original question and <code>Reproduce.md</code> preserves the original instructions.</p>
+<p>This is a verification-only archive. It contains the original proof records and all 1,908 certificates. You can check them without the software that generated them. Use the manifest and checksum from the same release as the archive.</p>
+<ol>
+<li>
+<p>Start with a clean extraction. Read the replay code and script first. Use an isolated build environment. The package ships source and certificates, with no compiled objects. Do not execute the top-level <code>Proof.lean</code> or the tactics in the JSON records. Use the separate <code>replay/</code> sources for checking.</p>
+</li>
+<li>
+<p>Use <a href="lean-toolchain">Lean 4.37.1</a> and the <a href="https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf">pinned Mathlib revision</a>. Stop if either comparison fails.</p>
+<pre><code class="language-sh">git clone https://github.com/leanprover-community/mathlib4.git mathlib4
+git -C mathlib4 checkout --detach 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+cmp verified-package/lean-toolchain mathlib4/lean-toolchain
+cmp verified-package/mathlib-lake-manifest.json mathlib4/lake-manifest.json
+</code></pre>
+</li>
+<li>
+<p>Copy the replay files into the Mathlib checkout, obtain its official cache and run the check.</p>
+<pre><code class="language-sh">cp -R verified-package/replay mathlib4/
+cd mathlib4
+lake exe cache get
+lake env sh -c 'cd replay &amp;&amp; sh check.sh'
+</code></pre>
+</li>
+<li>
+<p>Check that the build reaches the final theorem and completes successfully. Compare the final <code>#print axioms tmind_verified_target</code> result to <code>axioms_used</code> and <code>axioms_allowed</code> in <a href="manifest.json">manifest.json</a>. The expected set is <code>Classical.choice</code>, <code>Quot.sound</code> and <code>propext</code>. An interruption or a successful prefix cannot certify the theorem.</p>
+</li>
+</ol>
+<p>The script builds the decoder in <code>replay/ProofBase.lean</code> first. It then checks the 1,907 supporting lemmas in dependency order and the final theorem in <code>replay/Proof.lean</code>. Of these 1,908 modules, 1,902 call <code>replayChecked</code> and six run the check directly inside <code>run_cmd</code>.</p>
+<p>Both paths read the signature, decode the saved expression and submit a theorem to the Lean kernel. The parser uses the word <code>axiom</code> to read the signature. It does not add the theorem as an assumption. Inspect <code>addDecl</code> with <code>.thmDecl</code> in the replay modules. Check the name, the declared type and the expression passed as its value.</p>
+<p>Compare the signature in the last <code>replayChecked</code> call in <code>replay/Proof.lean</code> with the statement at the start of this page. The script asks Lean to print the axioms used. A successful shell exit alone does not compare that list with the permitted set.</p>
+<p>This division of labor has limits. Lean checks the formal inference, including the finite implications and the successful checks on which the theorem relies. Interpreting the statement as the intended physical puzzle, assessing the significance of the result, reading the literature and checking the accuracy of this exposition are separate tasks.</p>
+</div></section>
+<nav class="return" aria-label="Continue"><p><a href="../index.html">Back to the story</a></p></nav>
+</div></div>
+</main>
+<footer class="end">
+  <a class="next" href="../article/web/figures.html"><span class="label">Next</span>Figure notes <span aria-hidden="true">→</span></a>
+  <div><a href="../article/verification.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</footer>
+</body></html>

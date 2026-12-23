@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">Only the middle angle works</title>
+<desc id="desc">Two unit squares separated by one unit between centers. On the left both use a half-angle tangent of 0.4, in the middle 0.5 and on the right 0.6. In the middle the shared side is perpendicular to the line of centers.</desc>
+<rect width="720" height="424" rx="12" fill="#faf8f1"/>
+<text x="120" y="42" text-anchor="middle" font-size="24" font-weight="600" fill="#13333e">43.60°</text>
+<polygon points="90.31034,153.77586 14.27586,226.18966 86.68966,302.22414 162.72414,229.81034" fill="#c9e7df" stroke="#186459" stroke-width="1.8" data-tile="0"/>
+<polygon points="153.31034,69.77586 77.27586,142.18966 149.68966,218.22414 225.72414,145.81034" fill="#f9d58c" stroke="#186459" stroke-width="1.8" data-tile="1"/>
+<polygon points="149.68966,218.22414 150.73841,217.22533 90.31034,153.77586 89.26159,154.77467" fill="#b43b24" stroke="#b43b24" stroke-width="1.4"/>
+<line x1="88.5" y1="228" x2="151.5" y2="144" stroke="#13333e" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="88.5" cy="228" r="5" fill="#13333e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="151.5" cy="144" r="5" fill="#13333e" stroke="#ffffff" stroke-width="1.3"/>
+<text x="120" y="357" text-anchor="middle" font-size="22" font-weight="600" fill="#13333e">t = 0.4</text>
+<text x="120" y="393" text-anchor="middle" font-size="24" font-weight="600" fill="#b43b24">Overlap</text>
+<text x="360" y="42" text-anchor="middle" font-size="24" font-weight="600" fill="#13333e">53.13°</text>
+<polygon points="318,154.5 255,238.5 339,301.5 402,217.5" fill="#c9e7df" stroke="#186459" stroke-width="1.8" data-tile="0"/>
+<polygon points="381,70.5 318,154.5 402,217.5 465,133.5" fill="#f9d58c" stroke="#186459" stroke-width="1.8" data-tile="1"/>
+<line x1="402" y1="217.5" x2="318" y2="154.5" stroke="#07574f" stroke-width="4"/>
+<line x1="328.5" y1="228" x2="391.5" y2="144" stroke="#13333e" stroke-width="2.5" stroke-dasharray="6 4"/>
+<polygon points="360,186 366.3,177.6 357.9,171.3 351.6,179.7" fill="none" stroke="#13333e" stroke-width="1.7"/>
+<circle cx="328.5" cy="228" r="5" fill="#13333e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="391.5" cy="144" r="5" fill="#13333e" stroke="#ffffff" stroke-width="1.3"/>
+<text x="360" y="357" text-anchor="middle" font-size="22" font-weight="600" fill="#13333e">t = 0.5</text>
+<text x="360" y="393" text-anchor="middle" font-size="24" font-weight="600" fill="#07574f">Touch</text>
+<text x="600" y="42" text-anchor="middle" font-size="24" font-weight="600" fill="#13333e">61.93°</text>
+<polygon points="546.88235,156.97059 497.47059,249.61765 590.11765,299.02941 639.52941,206.38235" fill="#c9e7df" stroke="#186459" stroke-width="1.8" data-tile="0"/>
+<polygon points="609.88235,72.97059 560.47059,165.61765 653.11765,215.02941 702.52941,122.38235" fill="#f9d58c" stroke="#186459" stroke-width="1.8" data-tile="1"/>
+<polygon points="638.9481,207.47232 639.52941,206.38235 561.0519,164.52768 560.47059,165.61765" fill="#b43b24" stroke="#b43b24" stroke-width="1.4"/>
+<line x1="568.5" y1="228" x2="631.5" y2="144" stroke="#13333e" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="568.5" cy="228" r="5" fill="#13333e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="631.5" cy="144" r="5" fill="#13333e" stroke="#ffffff" stroke-width="1.3"/>
+<text x="600" y="357" text-anchor="middle" font-size="22" font-weight="600" fill="#13333e">t = 0.6</text>
+<text x="600" y="393" text-anchor="middle" font-size="24" font-weight="600" fill="#b43b24">Overlap</text>
+</svg>

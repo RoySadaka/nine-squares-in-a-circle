@@ -1,0 +1,1 @@
+{"name": "tmind_lemma_file_4294", "statement": ":\n    let probe := (fun {f : ℕ → Bool} (_ : f = f) => f) tmind_lemma_file_4248.1\n    ∀ q : ℕ, 28 ≤ q → q < 32 → probe q = true", "tactics": ["intro probe q hlo hhi", "interval_cases q <;> decide +kernel"], "certificate_sha256": "f5c984d143b04dbe2c5c402dc186d2319f1314544166812d3bb9fd4719a6f157"}

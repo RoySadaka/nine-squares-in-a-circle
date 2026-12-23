@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">Ten closed sectors</title>
+<desc id="desc">Seven exterior centers occupy seven distinct sectors. The uppermost center is on the boundary of sectors 2 and 3. P and Q are the inner pair.</desc>
+<rect width="720" height="720" rx="12" fill="#faf8f1"/>
+<circle cx="360" cy="360" r="295.01867" fill="#ffffff" stroke="#13333e" stroke-width="3" data-disk="unit"/>
+<polygon points="289,155.875 147,155.875 147,297.875 289,297.875" fill="#e9f4f1" stroke="#85aca6" stroke-width="1.8" data-tile="0"/>
+<polygon points="431,155.875 289,155.875 289,297.875 431,297.875" fill="#e9f4f1" stroke="#85aca6" stroke-width="1.8" data-tile="1"/>
+<polygon points="573,155.875 431,155.875 431,297.875 573,297.875" fill="#e9f4f1" stroke="#85aca6" stroke-width="1.8" data-tile="2"/>
+<polygon points="218,297.875 76,297.875 76,439.875 218,439.875" fill="#e9f4f1" stroke="#85aca6" stroke-width="1.8" data-tile="3"/>
+<polygon points="360,297.875 218,297.875 218,439.875 360,439.875" fill="#f9d58c" stroke="#85aca6" stroke-width="1.8" data-tile="4"/>
+<polygon points="502,297.875 360,297.875 360,439.875 502,439.875" fill="#f9d58c" stroke="#85aca6" stroke-width="1.8" data-tile="5"/>
+<polygon points="644,297.875 502,297.875 502,439.875 644,439.875" fill="#e9f4f1" stroke="#85aca6" stroke-width="1.8" data-tile="6"/>
+<polygon points="360,439.875 218,439.875 218,581.875 360,581.875" fill="#e9f4f1" stroke="#85aca6" stroke-width="1.8" data-tile="7"/>
+<polygon points="502,439.875 360,439.875 360,581.875 502,581.875" fill="#e9f4f1" stroke="#85aca6" stroke-width="1.8" data-tile="8"/>
+<line x1="360" y1="360" x2="640.57931" y2="451.16615" stroke="#13333e" stroke-width="2.3"/>
+<text x="686" y="369" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">0</text>
+<line x1="360" y1="360" x2="640.57931" y2="268.83385" stroke="#13333e" stroke-width="2.3"/>
+<text x="623.75168" y="177.39872" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">1</text>
+<line x1="360" y1="360" x2="533.45147" y2="121.35674" stroke="#13333e" stroke-width="2.3"/>
+<text x="460.77369" y="58.96667" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">2</text>
+<line x1="360" y1="360" x2="360" y2="64.98133" stroke="#13333e" stroke-width="2.3"/>
+<text x="259.22631" y="58.96667" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">3</text>
+<line x1="360" y1="360" x2="186.54853" y2="121.35674" stroke="#13333e" stroke-width="2.3"/>
+<text x="96.24832" y="177.39872" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">4</text>
+<line x1="360" y1="360" x2="79.42069" y2="268.83385" stroke="#13333e" stroke-width="2.3"/>
+<text x="34" y="369" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">5</text>
+<line x1="360" y1="360" x2="79.42069" y2="451.16615" stroke="#13333e" stroke-width="2.3"/>
+<text x="96.24832" y="560.60128" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">6</text>
+<line x1="360" y1="360" x2="186.54853" y2="598.64326" stroke="#13333e" stroke-width="2.3"/>
+<text x="259.22631" y="679.03333" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">7</text>
+<line x1="360" y1="360" x2="360" y2="655.01867" stroke="#13333e" stroke-width="2.3"/>
+<text x="460.77369" y="679.03333" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">8</text>
+<line x1="360" y1="360" x2="533.45147" y2="598.64326" stroke="#13333e" stroke-width="2.3"/>
+<text x="623.75168" y="560.60128" text-anchor="middle" font-size="26" font-weight="600" fill="#13333e">9</text>
+<circle cx="218" cy="226.875" r="7.7" fill="#07574f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360" cy="226.875" r="7.7" fill="#07574f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="502" cy="226.875" r="7.7" fill="#07574f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="147" cy="368.875" r="7.7" fill="#07574f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="289" cy="368.875" r="7.7" fill="#b43b24" stroke="#ffffff" stroke-width="2"/>
+<text x="289" y="410.875" text-anchor="middle" font-size="25" font-weight="600" fill="#884d05" stroke="#f9d58c" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Q</text>
+<circle cx="431" cy="368.875" r="7.7" fill="#b43b24" stroke="#ffffff" stroke-width="2"/>
+<text x="431" y="410.875" text-anchor="middle" font-size="25" font-weight="600" fill="#884d05" stroke="#f9d58c" stroke-width="6" stroke-linejoin="round" paint-order="stroke">P</text>
+<circle cx="573" cy="368.875" r="7.7" fill="#07574f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="289" cy="510.875" r="7.7" fill="#07574f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="431" cy="510.875" r="7.7" fill="#07574f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360" cy="360" r="4.5" fill="#13333e" stroke="#13333e" stroke-width="0"/>
+</svg>
