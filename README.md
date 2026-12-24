@@ -30,6 +30,8 @@ You can inspect the [theorem](proof/Proof.lean), [1,907 supporting lemmas](proof
 
 [The-Anh Vu-Le’s formal proofs for one through eight squares](https://github.com/vltanh/lean4-squares-in-circles) inspired me to take on nine. I built T-Mind at Toluna to coordinate a fleet of AI agents. Developers contributed computing time on their laptops. We used Lean and Mathlib to check the result.
 
+[Meet the contributors](CONTRIBUTORS.md)
+
 ## Archive and licenses
 
 [Zenodo: 10.5281/zenodo.25568852](https://doi.org/10.5281/zenodo.25568852) · [License terms](LICENSE.md)
